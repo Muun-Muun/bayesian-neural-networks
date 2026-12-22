@@ -1,0 +1,653 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>1.3 Conjugate Priors &#8212; The Basic: Bayesian Neural Networks</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=3261a3f2" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch1/conjugate-priors';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/mathjax/tex-mml-chtml.js?v=cadf963e"></script>
+    <script src="../_static/mathjax/input/tex/extensions/colortbl.js?v=ba050ea3"></script>
+    <script src="../_static/mathjax/input/tex/extensions/noundefined.js?v=65a8a885"></script>
+    <script src="../_static/mathjax/input/tex/extensions/mathtools.js?v=bddee611"></script>
+    <script src="../_static/mathjax/input/tex/extensions/textcomp.js?v=348920d7"></script>
+    <script src="../_static/mathjax/input/tex/extensions/noerrors.js?v=b1a2bfd9"></script>
+    <script src="../_static/mathjax/input/tex/extensions/textmacros.js?v=3b41de77"></script>
+    <script src="../_static/mathjax/input/tex/extensions/upgreek.js?v=dff73ccc"></script>
+    <script src="../_static/mathjax/input/tex/extensions/newcommand.js?v=5bfe4435"></script>
+    <script src="../_static/mathjax/input/tex/extensions/extpfeil.js?v=fa6ebf59"></script>
+    <script src="../_static/mathjax/input/tex/extensions/configmacros.js?v=4d4ebb2a"></script>
+    <script src="../_static/mathjax/input/tex/extensions/tagformat.js?v=86c0eae3"></script>
+    <script src="../_static/mathjax/input/tex/extensions/colorv2.js?v=2f91c6d6"></script>
+    <script src="../_static/mathjax/input/tex/extensions/autoload.js?v=85545ff9"></script>
+    <script src="../_static/mathjax/input/tex/extensions/braket.js?v=e223ba36"></script>
+    <script src="../_static/mathjax/input/tex/extensions/centernot.js?v=8b397357"></script>
+    <script src="../_static/mathjax/input/tex/extensions/bbox.js?v=e139fad4"></script>
+    <script src="../_static/mathjax/input/tex/extensions/ams.js?v=e072772d"></script>
+    <script src="../_static/mathjax/input/tex/extensions/enclose.js?v=174a690e"></script>
+    <script src="../_static/mathjax/input/tex/extensions/action.js?v=696f1726"></script>
+    <script src="../_static/mathjax/input/tex/extensions/empheq.js?v=a3057101"></script>
+    <script src="../_static/mathjax/input/tex/extensions/gensymb.js?v=dbc924b9"></script>
+    <script src="../_static/mathjax/input/tex/extensions/cases.js?v=7994adbb"></script>
+    <script src="../_static/mathjax/input/tex/extensions/verb.js?v=7b03c849"></script>
+    <script src="../_static/mathjax/input/tex/extensions/color.js?v=e9a3d36a"></script>
+    <script src="../_static/mathjax/input/tex/extensions/physics.js?v=ba06b423"></script>
+    <script src="../_static/mathjax/input/tex/extensions/boldsymbol.js?v=0b4e2edd"></script>
+    <script src="../_static/mathjax/input/tex/extensions/all-packages.js?v=c9f6a57a"></script>
+    <script src="../_static/mathjax/input/tex/extensions/unicode.js?v=e32cd835"></script>
+    <script src="../_static/mathjax/input/tex/extensions/amscd.js?v=dba1eb34"></script>
+    <script src="../_static/mathjax/input/tex/extensions/bussproofs.js?v=d566b2bd"></script>
+    <script src="../_static/mathjax/input/tex/extensions/setoptions.js?v=ec447207"></script>
+    <script src="../_static/mathjax/input/tex/extensions/mhchem.js?v=41650ffb"></script>
+    <script src="../_static/mathjax/input/tex/extensions/require.js?v=9fb67e91"></script>
+    <script src="../_static/mathjax/input/tex/extensions/html.js?v=64a89671"></script>
+    <script src="../_static/mathjax/input/tex/extensions/cancel.js?v=b37feaa7"></script>
+    <link rel="canonical" href="https://muun-muun.github.io/bayesian-neural-networks/ch1/conjugate-priors.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="1.4 Choosing a Prior" href="choosing-a-prior.html" />
+    <link rel="prev" title="1.2 Bayesian Inference" href="bayesian-inference.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">The Basic: Bayesian Neural Networks</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    The Basic: Bayesian Neural Networks
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">1. Bayesian Statistics</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="bayes-rule.html">1.1 Bayes’ Rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bayesian-inference.html">1.2 Bayesian Inference</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">1.3 Conjugate Priors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="choosing-a-prior.html">1.4 Choosing a Prior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model-selection.html">1.5 Bayesian Model Selection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="why-approximate.html">1.6 Why We Need Approximations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch2/index.html">2. Markov Chains</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/markov-property.html">2.1 The Markov Property</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/markov-chain.html">2.2 Markov Chains</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/transition-matrix.html">2.3 The Transition Kernel and Transition Matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/stationary-distribution.html">2.4 The Stationary Distribution</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>1.3 Conjugate Priors</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conjugacy-why-does-the-posterior-keep-its-shape">Conjugacy: why does the posterior keep its shape?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-than-two-outcomes-the-dirichlet-multinomial-model">More than two outcomes: the Dirichlet-multinomial model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#precision-weighted-averages-updating-a-gaussian-mean">Precision-weighted averages: updating a Gaussian mean</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-if-there-s-no-conjugate-prior">What if there’s no conjugate prior?</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="conjugate-priors">
+<h1>1.3 Conjugate Priors<a class="headerlink" href="#conjugate-priors" title="Link to this heading">#</a></h1>
+<p>A prior is <strong>conjugate</strong> to a likelihood if the posterior comes out as the same kind of distribution as the prior. Finding the posterior then takes nothing more than updating a few numbers.</p>
+<p>Think of keeping a budget. If your running balance and today’s receipts are in the same format, you add them up and you’re done. If they aren’t, you have to work everything out again from scratch each time.</p>
+<section id="conjugacy-why-does-the-posterior-keep-its-shape">
+<h2>Conjugacy: why does the posterior keep its shape?<a class="headerlink" href="#conjugacy-why-does-the-posterior-keep-its-shape" title="Link to this heading">#</a></h2>
+<p>Go back to the <a class="reference internal" href="bayesian-inference.html"><span class="std std-doc">coin example</span></a>. The likelihood was <span class="math notranslate nohighlight">\(\theta^{N_1}(1 - \theta)^{N_0}\)</span> and the beta prior was <span class="math notranslate nohighlight">\(\theta^{a-1}(1 - \theta)^{b-1}\)</span>. As functions of <span class="math notranslate nohighlight">\(\theta\)</span>, they have the same form. <strong>When the prior has the same form as the likelihood, multiplying them keeps that form, and only the exponents change.</strong> In general, if the prior belongs to a family <span class="math notranslate nohighlight">\(\mathcal{F}\)</span> and the posterior always lands in <span class="math notranslate nohighlight">\(\mathcal{F}\)</span> too, the prior is conjugate to that likelihood.</p>
+<p>These are the pairs you’ll meet most often.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Likelihood</p></th>
+<th class="head"><p>Unknown</p></th>
+<th class="head"><p>Conjugate prior</p></th>
+<th class="head"><p>How the posterior updates</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Bernoulli, binomial</p></td>
+<td><p>Success probability <span class="math notranslate nohighlight">\(\theta\)</span></p></td>
+<td><p>Beta <span class="math notranslate nohighlight">\(\mathrm{Beta}(a, b)\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(a + N_1,\ b + N_0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>Categorical, multinomial</p></td>
+<td><p>Category probabilities <span class="math notranslate nohighlight">\(\boldsymbol{\theta}\)</span></p></td>
+<td><p>Dirichlet <span class="math notranslate nohighlight">\(\mathrm{Dir}(\boldsymbol{\alpha})\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\alpha_k + N_k\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>Gaussian, known variance</p></td>
+<td><p>Mean <span class="math notranslate nohighlight">\(\mu\)</span></p></td>
+<td><p>Gaussian</p></td>
+<td><p>Add the precisions</p></td>
+</tr>
+<tr class="row-odd"><td><p>Gaussian, known mean</p></td>
+<td><p>Variance <span class="math notranslate nohighlight">\(\sigma^2\)</span></p></td>
+<td><p>Inverse gamma</p></td>
+<td><p>Add the count and the sum of squares</p></td>
+</tr>
+<tr class="row-even"><td><p>Gaussian</p></td>
+<td><p>Mean and variance</p></td>
+<td><p>Normal-inverse-gamma</p></td>
+<td><p>Both of the above together</p></td>
+</tr>
+<tr class="row-odd"><td><p>Poisson</p></td>
+<td><p>Rate <span class="math notranslate nohighlight">\(\lambda\)</span></p></td>
+<td><p>Gamma</p></td>
+<td><p>Add the total count and the number of observations</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>All of these likelihoods belong to the exponential family. For that family, a handful of sufficient statistics sums up all the data, a conjugate prior always exists, and the posterior comes from adding those statistics to the prior’s parameters.</p>
+</div>
+</section>
+<section id="more-than-two-outcomes-the-dirichlet-multinomial-model">
+<h2>More than two outcomes: the Dirichlet-multinomial model<a class="headerlink" href="#more-than-two-outcomes-the-dirichlet-multinomial-model" title="Link to this heading">#</a></h2>
+<p>A die has more than two outcomes. For <span class="math notranslate nohighlight">\(K\)</span> outcomes we use the <strong>Dirichlet distribution</strong>, which extends the beta distribution to <span class="math notranslate nohighlight">\(K\)</span> probabilities. If category <span class="math notranslate nohighlight">\(k\)</span> came up <span class="math notranslate nohighlight">\(N_k\)</span> times, the posterior and its mean are</p>
+<div class="math notranslate nohighlight">
+\[
+p(\boldsymbol{\theta} \mid \mathcal{D}) = \mathrm{Dir}(\boldsymbol{\theta} \mid \alpha_1 + N_1, \dots, \alpha_K + N_K), \qquad \mathbb{E}[\theta_k \mid \mathcal{D}] = \frac{\alpha_k + N_k}{\sum_j (\alpha_j + N_j)}
+\]</div>
+<p><strong>A category you’ve never seen still gets some probability, thanks to its pseudo-count <span class="math notranslate nohighlight">\(\alpha_k\)</span>.</strong> If you’ve worked with n-gram language models, you may know the trick of adding 1 to every count so that unseen combinations don’t get zero probability. That’s this posterior mean with <span class="math notranslate nohighlight">\(\alpha_k = 1\)</span>.</p>
+</section>
+<section id="precision-weighted-averages-updating-a-gaussian-mean">
+<h2>Precision-weighted averages: updating a Gaussian mean<a class="headerlink" href="#precision-weighted-averages-updating-a-gaussian-mean" title="Link to this heading">#</a></h2>
+<p>Now let’s estimate the mean <span class="math notranslate nohighlight">\(\mu\)</span> of a Gaussian whose variance <span class="math notranslate nohighlight">\(\sigma^2\)</span> we already know. With a prior <span class="math notranslate nohighlight">\(\mathcal{N}(\mu \mid m_0, \tau_0^2)\)</span> and data <span class="math notranslate nohighlight">\(y_1, \dots, y_N\)</span> with average <span class="math notranslate nohighlight">\(\bar y\)</span>, the posterior is Gaussian too.</p>
+<div class="math notranslate nohighlight">
+\[
+p(\mu \mid \mathcal{D}) = \mathcal{N}(\mu \mid m_N, \tau_N^2), \qquad \frac{1}{\tau_N^2} = \frac{1}{\tau_0^2} + \frac{N}{\sigma^2}, \qquad m_N = \tau_N^2\left(\frac{m_0}{\tau_0^2} + \frac{N\bar y}{\sigma^2}\right)
+\]</div>
+<p>One over the variance is called the <strong>precision</strong>. <strong>The posterior precision is the prior’s precision plus the data’s. The posterior mean is an average of the prior mean and the sample mean, weighted by those precisions.</strong> Each new data point adds <span class="math notranslate nohighlight">\(1/\sigma^2\)</span> to the precision, so the posterior keeps getting narrower, and its mean moves away from the prior mean and toward the sample mean.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">gaussian_posterior</span><span class="p">(</span><span class="n">m0</span><span class="p">,</span> <span class="n">tau0_sq</span><span class="p">,</span> <span class="n">sigma_sq</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Gaussian model with unknown mean mu and known variance sigma_sq.</span>
+<span class="sd">    Returns the posterior N(m_N, tau_N_sq) of mu from the prior N(m0, tau0_sq) and data y.</span>
+<span class="sd">    """</span>
+    <span class="n">N</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+    <span class="n">prec</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">tau0_sq</span> <span class="o">+</span> <span class="n">N</span> <span class="o">/</span> <span class="n">sigma_sq</span>                    <span class="c1"># precisions add</span>
+    <span class="n">tau_N_sq</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">prec</span>
+    <span class="n">m_N</span> <span class="o">=</span> <span class="n">tau_N_sq</span> <span class="o">*</span> <span class="p">(</span><span class="n">m0</span> <span class="o">/</span> <span class="n">tau0_sq</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">/</span> <span class="n">sigma_sq</span><span class="p">)</span> <span class="c1"># precision-weighted average</span>
+    <span class="k">return</span> <span class="n">m_N</span><span class="p">,</span> <span class="n">tau_N_sq</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">dirichlet_posterior</span><span class="p">(</span><span class="n">alpha</span><span class="p">,</span> <span class="n">counts</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Posterior Dir(alpha + counts) from a Dirichlet prior and category counts."""</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">alpha</span><span class="p">)</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">counts</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The true mean here is 3, but we’ll start from a prior that’s off on purpose, <span class="math notranslate nohighlight">\(\mathcal{N}(0, 1)\)</span>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>          <span class="c1"># true mean 3, standard deviation 2</span>
+
+<span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">50</span><span class="p">]:</span>
+    <span class="n">m</span><span class="p">,</span> <span class="n">t2</span> <span class="o">=</span> <span class="n">gaussian_posterior</span><span class="p">(</span><span class="n">m0</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">tau0_sq</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">sigma_sq</span><span class="o">=</span><span class="mf">4.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="p">[:</span><span class="n">n</span><span class="p">])</span>
+    <span class="n">ybar</span> <span class="o">=</span> <span class="n">y</span><span class="p">[:</span><span class="n">n</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"N=</span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">&gt;2</span><span class="si">}</span><span class="s2">: sample mean=</span><span class="si">{</span><span class="n">ybar</span><span class="si">:</span><span class="s2">5.2f</span><span class="si">}</span><span class="s2">, posterior mean=</span><span class="si">{</span><span class="n">m</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, posterior std=</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">t2</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>N= 0: sample mean=  nan, posterior mean=0.00, posterior std=1.00
+N= 1: sample mean= 3.25, posterior mean=0.65, posterior std=0.89
+N= 5: sample mean= 3.08, posterior mean=1.71, posterior std=0.67
+N=50: sample mean= 3.26, posterior mean=3.02, posterior std=0.27
+</pre></div>
+</div>
+</div>
+</div>
+<p>With a single data point, the prior still dominates and the posterior mean only gets to 0.65. By 50 points it’s at 3.02. The prior was wrong, and the data corrected it. Meanwhile the posterior standard deviation has dropped from 1.00 to 0.27.</p>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../_images/fig1_3a_gaussian_update.png"><img alt="The posterior over the mean moves from the prior at 0 toward the true mean 3 and gets narrower as the data grows from 1 to 50 points" src="../_images/fig1_3a_gaussian_update.png" style="width: 85%;" />
+</a>
+</figure>
+<p>Here’s the die, using the other function.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">counts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>      <span class="c1"># how often each face came up in 10 rolls</span>
+<span class="n">alpha_post</span> <span class="o">=</span> <span class="n">dirichlet_posterior</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span> <span class="n">counts</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"MLE           :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">counts</span> <span class="o">/</span> <span class="n">counts</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"posterior mean:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">alpha_post</span> <span class="o">/</span> <span class="n">alpha_post</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>MLE           : [0.3 0.1 0.  0.2 0.1 0.3]
+posterior mean: [0.25  0.125 0.062 0.188 0.125 0.25 ]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Three never came up in 10 rolls, but the posterior mean gives it a probability of about 0.06 instead of zero.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You’ll see the precision-weighted average again. The Kalman filter in Chapter 8 repeats this same update at every time step, blending a prediction with a new measurement.</p>
+</div>
+</section>
+<section id="what-if-there-s-no-conjugate-prior">
+<h2>What if there’s no conjugate prior?<a class="headerlink" href="#what-if-there-s-no-conjugate-prior" title="Link to this heading">#</a></h2>
+<p><strong>Most models don’t have a conjugate prior, and then the posterior has no closed form.</strong> Logistic regression is already one of them. Its likelihood is a product of sigmoid functions, and multiplying that by a Gaussian prior doesn’t give any distribution with a name. Neural networks are far beyond that.</p>
+<p>There’s also a risk in choosing a conjugate prior only because the math is easy: it may not say what you actually believe. Mixing several conjugate priors gives you a bit more flexibility. For most models, though, we end up needing approximations such as sampling (Chapter 3) or variational inference (Chapter 5).</p>
+<p>So how much does the choice of prior matter, and how should you make it? That’s the next section.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch1"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="bayesian-inference.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">1.2 Bayesian Inference</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="choosing-a-prior.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">1.4 Choosing a Prior</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conjugacy-why-does-the-posterior-keep-its-shape">Conjugacy: why does the posterior keep its shape?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-than-two-outcomes-the-dirichlet-multinomial-model">More than two outcomes: the Dirichlet-multinomial model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#precision-weighted-averages-updating-a-gaussian-mean">Precision-weighted averages: updating a Gaussian mean</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-if-there-s-no-conjugate-prior">What if there’s no conjugate prior?</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Yunjung Kim
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
