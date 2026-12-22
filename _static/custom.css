@@ -1,0 +1,16 @@
+/* Dark ink and emerald accent, matching the figures */
+html[data-theme="light"] {
+  --pst-color-primary: #047857;
+  --pst-color-link: #047857;
+  --pst-color-link-hover: #065f46;
+  --pst-color-text-base: #1a1a1a;
+  --pst-color-heading: #1a1a1a;
+}
+html[data-theme="dark"] { --pst-color-primary: #34d399; --pst-color-link: #34d399; }
+/* Figures have a white ground, so keep them on a white card in dark mode */
+html[data-theme="dark"] .bd-content figure img { background: #fff; border-radius: 8px; padding: 8px; filter: none; }
+.bd-article h1 { font-size: 2.3rem; }
+.bd-article h2 { font-size: 1.65rem; margin-top: 2.6rem; }
+/* The sidebar already has a search box, so hide the extra bar on wide screens */
+#pst-header { display: none !important; }
+.bd-article a:not(.headerlink), .bd-article a:not(.headerlink):visited { color: var(--pst-color-link) !important; }

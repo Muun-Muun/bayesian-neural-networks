@@ -1,0 +1,52 @@
+# The Basic: Bayesian Neural Networks
+
+Show a well-trained image classifier a photo of a cat, and it says "cat, 98%." Show it something it has never seen, like a blurry toaster, and it may still say "cat, 95%." An ordinary neural network always has an answer. What it can't do is tell you when it doesn't know.
+
+That's no big deal when a recommendation app suggests an odd video. It matters a lot when a self-driving car meets an unfamiliar object, or when a medical model looks at a rare scan. In those cases, "how much should I trust this answer?" is as important as the answer itself.
+
+A **Bayesian neural network** takes on this problem directly. Instead of learning a single value for each weight, it learns a probability distribution over the weights. So every prediction comes with a measure of how uncertain it is. This book builds up to that idea from the ground, one piece at a time.
+
+You'll need some basic probability, a little linear algebra, and enough Python to read short functions. Every method comes with code you can run yourself.
+
+## Contents
+
+Chapters 1 and 2 are ready to read. The rest is being translated from the [Korean edition](https://wikidocs.net/book/22273), which already runs through Chapter 8.
+
+| Chapter | What's inside |
+| --- | --- |
+| [1. Bayesian Statistics](ch1/index.md) | [Bayes' rule](ch1/bayes-rule.md), [Bayesian inference](ch1/bayesian-inference.md), [conjugate priors](ch1/conjugate-priors.md), [choosing a prior](ch1/choosing-a-prior.md), [model selection](ch1/model-selection.md), [why we need approximations](ch1/why-approximate.md) |
+| [2. Markov Chains](ch2/index.md) | [The Markov property](ch2/markov-property.md), [Markov chains](ch2/markov-chain.md), [the transition matrix](ch2/transition-matrix.md), [stationary distributions](ch2/stationary-distribution.md) |
+| 3. Sampling-Based Inference | Monte Carlo, importance sampling, MCMC, Hamiltonian Monte Carlo, particle filters |
+| 4. Gaussian Processes | Kernels, GP regression, learning the kernel, the link to neural networks |
+| 5. Variational Inference | The ELBO, mean-field methods, the reparameterization trick, the Laplace approximation |
+| 6. Bayesian Optimization | Surrogate models, acquisition functions, hyperparameter tuning |
+| 7. Bayesian Neural Networks | Weight priors, Bayes by Backprop, MC dropout, deep ensembles, HMC and SGLD, calibration |
+| 8. State-Space Models and the Kalman Filter | Filtering and smoothing, the Kalman filter, EKF and UKF, orbit determination |
+
+## Where to start
+
+You don't have to read every page in order.
+
+- **New to Bayesian statistics?** Read [1.1](ch1/bayes-rule.md), [1.2](ch1/bayesian-inference.md), and [1.6](ch1/why-approximate.md).
+- **Here for Markov chains?** Start at [2.1](ch2/markov-property.md) and go straight through to [2.4](ch2/stationary-distribution.md).
+
+## Setup
+
+The code in Chapters 1 and 2 needs Python with NumPy, SciPy, and Matplotlib.
+
+```bash
+pip install numpy scipy matplotlib
+```
+
+## Videos
+
+Short video lessons that go with the book are on YouTube.
+
+- [Markov Property: Do We Need the Past to Predict the Future?](https://youtu.be/Zztuk_WfVHI)
+- [Markov Chain: How One Simple Rule Builds 100 Days of Weather](https://youtu.be/EZP1GokZGzE)
+
+## References
+
+The explanations, code, and figures were made for this book. The main source for the underlying material is Murphy's textbook.
+
+- Kevin P. Murphy, *Probabilistic Machine Learning: Advanced Topics*, MIT Press, 2023

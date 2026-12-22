@@ -1,0 +1,17 @@
+format: jb-book
+root: index
+chapters:
+  - file: ch1/index
+    sections:
+      - file: ch1/bayes-rule
+      - file: ch1/bayesian-inference
+      - file: ch1/conjugate-priors
+      - file: ch1/choosing-a-prior
+      - file: ch1/model-selection
+      - file: ch1/why-approximate
+  - file: ch2/index
+    sections:
+      - file: ch2/markov-property
+      - file: ch2/markov-chain
+      - file: ch2/transition-matrix
+      - file: ch2/stationary-distribution
