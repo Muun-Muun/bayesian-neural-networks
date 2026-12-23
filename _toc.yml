@@ -48,3 +48,16 @@ chapters:
         sections:
           - file: ch4/hyperparameters
       - file: ch4/gps-and-neural-networks
+  - file: ch5/index
+    sections:
+      - file: ch5/what-is-vi
+      - file: ch5/variational-family
+      - file: ch5/cavi
+        sections:
+          - file: ch5/cavi-gaussian
+      - file: ch5/gradient-based-vi
+        sections:
+          - file: ch5/reparameterization
+          - file: ch5/black-box-vi
+      - file: ch5/stochastic-and-amortized-vi
+      - file: ch5/laplace-approximation
