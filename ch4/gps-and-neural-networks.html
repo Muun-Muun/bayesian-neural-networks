@@ -103,6 +103,7 @@
     <link rel="canonical" href="https://muun-muun.github.io/bayesian-neural-networks/ch4/gps-and-neural-networks.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="5. Variational Inference" href="../ch5/index.html" />
     <link rel="prev" title="4.4.1 Estimating Hyperparameters" href="hyperparameters.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -309,6 +310,22 @@
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">4.5 Gaussian Processes and Neural Networks</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch5/index.html">5. Variational Inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/what-is-vi.html">5.1 What Is Variational Inference?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/variational-family.html">5.2 Choosing a Variational Family</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch5/cavi.html">5.3 Coordinate Ascent Variational Inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch5/cavi-gaussian.html">5.3.1 Example: The Mean and Precision of a Gaussian</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch5/gradient-based-vi.html">5.4 Gradient-Based Variational Inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch5/reparameterization.html">5.4.1 The Reparameterization Trick</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch5/black-box-vi.html">5.4.2 Black-Box Variational Inference</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/stochastic-and-amortized-vi.html">5.5 Large Datasets and Large Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/laplace-approximation.html">5.6 The Laplace Approximation</a></li>
+</ul>
+</details></li>
 </ul>
 
     </div>
@@ -492,7 +509,9 @@ K(\mathbf{x}, \mathbf{x}') = \frac{\lVert\tilde{\mathbf{x}}\rVert\,\lVert\tilde{
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>width    1: excess kurtosis of f(1) =  15.90, Cov[f(1), f(-0.5)] = 0.379
-width   10: excess kurtosis of f(1) =   1.61, Cov[f(1), f(-0.5)] = 0.403
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>width   10: excess kurtosis of f(1) =   1.61, Cov[f(1), f(-0.5)] = 0.403
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>width  100: excess kurtosis of f(1) =   0.23, Cov[f(1), f(-0.5)] = 0.374
@@ -548,8 +567,8 @@ width 10000: NTK(1, -0.5) = 0.540 +- 0.013 (over random initializations)
 \[
 f(\mathbf{x}) = f_L\big(f_{L-1}(\cdots f_1(\mathbf{x}))\big), \qquad f_\ell \sim \mathcal{GP}(0, K_\ell)
 \]</div>
-<p>Every layer is random, so the whole thing is no longer a Gaussian process. That lets it represent functions a single GP struggles with, such as ones with sudden steps or with different behavior in different places. The price is that you can’t compute the posterior exactly. You have to approximate it, with variational inference or HMC.</p>
-<p>We’ll come back to GPs and neural networks in Chapter 7. First, though, we need a way to approximate posteriors that’s fast enough for large models, and that’s the subject of Chapter 5.</p>
+<p>Every layer is random, so the whole thing is no longer a Gaussian process. That lets it represent functions a single GP struggles with, such as ones with sudden steps or with different behavior in different places. The price is that you can’t compute the posterior exactly. You have to approximate it, with <a class="reference internal" href="../ch5/index.html"><span class="std std-doc">variational inference</span></a> or <a class="reference internal" href="../ch3/hamiltonian-monte-carlo.html"><span class="std std-doc">HMC</span></a>.</p>
+<p>We’ll come back to GPs and neural networks in Chapter 7. First, though, we need a way to approximate posteriors that’s fast enough for large models, and that’s the subject of <a class="reference internal" href="../ch5/index.html"><span class="std std-doc">Chapter 5</span></a>.</p>
 </section>
 </section>
 
@@ -591,6 +610,15 @@ f(\mathbf{x}) = f_L\big(f_{L-1}(\cdots f_1(\mathbf{x}))\big), \qquad f_\ell \sim
         <p class="prev-next-subtitle">previous</p>
         <p class="prev-next-title">4.4.1 Estimating Hyperparameters</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="../ch5/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">5. Variational Inference</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>

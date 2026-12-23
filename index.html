@@ -311,6 +311,22 @@
 <li class="toctree-l2"><a class="reference internal" href="ch4/gps-and-neural-networks.html">4.5 Gaussian Processes and Neural Networks</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="ch5/index.html">5. Variational Inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch5/what-is-vi.html">5.1 What Is Variational Inference?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch5/variational-family.html">5.2 Choosing a Variational Family</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="ch5/cavi.html">5.3 Coordinate Ascent Variational Inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="ch5/cavi-gaussian.html">5.3.1 Example: The Mean and Precision of a Gaussian</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="ch5/gradient-based-vi.html">5.4 Gradient-Based Variational Inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="ch5/reparameterization.html">5.4.1 The Reparameterization Trick</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch5/black-box-vi.html">5.4.2 Black-Box Variational Inference</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="ch5/stochastic-and-amortized-vi.html">5.5 Large Datasets and Large Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch5/laplace-approximation.html">5.6 The Laplace Approximation</a></li>
+</ul>
+</details></li>
 </ul>
 
     </div>
@@ -432,7 +448,7 @@
 <p>You’ll need some basic probability, a little linear algebra, and enough Python to read short functions. Every method comes with code you can run yourself.</p>
 <section id="contents">
 <h2>Contents<a class="headerlink" href="#contents" title="Link to this heading">#</a></h2>
-<p>Chapters 1 to 4 are ready to read. The rest is being translated from the <a class="reference external" href="https://wikidocs.net/book/22273">Korean edition</a>, which already runs through Chapter 8.</p>
+<p>Chapters 1 to 5 are ready to read. The rest is being translated from the <a class="reference external" href="https://wikidocs.net/book/22273">Korean edition</a>, which already runs through Chapter 8.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Chapter</p></th>
@@ -452,8 +468,8 @@
 <tr class="row-odd"><td><p><a class="reference internal" href="ch4/index.html"><span class="std std-doc">4. Gaussian Processes</span></a></p></td>
 <td><p><a class="reference internal" href="ch4/what-is-a-gp.html"><span class="std std-doc">What a GP is</span></a>, <a class="reference internal" href="ch4/kernels.html"><span class="std std-doc">kernels</span></a>, <a class="reference internal" href="ch4/gp-regression.html"><span class="std std-doc">GP regression</span></a>, <a class="reference internal" href="ch4/learning-the-kernel.html"><span class="std std-doc">learning the kernel</span></a>, <a class="reference internal" href="ch4/gps-and-neural-networks.html"><span class="std std-doc">the link to neural networks</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p>5. Variational Inference</p></td>
-<td><p>The ELBO, mean-field methods, the reparameterization trick, the Laplace approximation</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="ch5/index.html"><span class="std std-doc">5. Variational Inference</span></a></p></td>
+<td><p><a class="reference internal" href="ch5/what-is-vi.html"><span class="std std-doc">The ELBO</span></a>, <a class="reference internal" href="ch5/variational-family.html"><span class="std std-doc">mean-field methods</span></a>, <a class="reference internal" href="ch5/reparameterization.html"><span class="std std-doc">the reparameterization trick</span></a>, <a class="reference internal" href="ch5/stochastic-and-amortized-vi.html"><span class="std std-doc">minibatches and amortization</span></a>, <a class="reference internal" href="ch5/laplace-approximation.html"><span class="std std-doc">the Laplace approximation</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>6. Bayesian Optimization</p></td>
 <td><p>Surrogate models, acquisition functions, hyperparameter tuning</p></td>
@@ -480,7 +496,7 @@
 </section>
 <section id="setup">
 <h2>Setup<a class="headerlink" href="#setup" title="Link to this heading">#</a></h2>
-<p>The code in Chapters 1 to 4 needs Python with NumPy, SciPy, and Matplotlib.</p>
+<p>The code in Chapters 1 to 5 needs Python with NumPy, SciPy, and Matplotlib.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>numpy<span class="w"> </span>scipy<span class="w"> </span>matplotlib
 </pre></div>
 </div>
@@ -498,6 +514,7 @@
 <p>The explanations, code, and figures were made for this book. The main source for the underlying material is Murphy’s textbook.</p>
 <ul class="simple">
 <li><p>Kevin P. Murphy, <em>Probabilistic Machine Learning: Advanced Topics</em>, MIT Press, 2023</p></li>
+<li><p>David M. Blei, Alp Kucukelbir, and Jon D. McAuliffe, “Variational Inference: A Review for Statisticians,” <em>Journal of the American Statistical Association</em>, 2017</p></li>
 </ul>
 </section>
 <div class="toctree-wrapper compound">

@@ -118,6 +118,6 @@ $$
 f(\mathbf{x}) = f_L\big(f_{L-1}(\cdots f_1(\mathbf{x}))\big), \qquad f_\ell \sim \mathcal{GP}(0, K_\ell)
 $$
 
-Every layer is random, so the whole thing is no longer a Gaussian process. That lets it represent functions a single GP struggles with, such as ones with sudden steps or with different behavior in different places. The price is that you can't compute the posterior exactly. You have to approximate it, with variational inference or HMC.
+Every layer is random, so the whole thing is no longer a Gaussian process. That lets it represent functions a single GP struggles with, such as ones with sudden steps or with different behavior in different places. The price is that you can't compute the posterior exactly. You have to approximate it, with [variational inference](../ch5/index.md) or [HMC](../ch3/hamiltonian-monte-carlo.md).
 
-We'll come back to GPs and neural networks in Chapter 7. First, though, we need a way to approximate posteriors that's fast enough for large models, and that's the subject of Chapter 5.
+We'll come back to GPs and neural networks in Chapter 7. First, though, we need a way to approximate posteriors that's fast enough for large models, and that's the subject of [Chapter 5](../ch5/index.md).

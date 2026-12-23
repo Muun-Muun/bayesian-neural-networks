@@ -1,0 +1,57 @@
+Traceback (most recent call last):
+  File "/root/bnn/venv/lib/python3.13/site-packages/jupyter_cache/executors/utils.py", line 58, in single_nb_execution
+    executenb(
+    ~~~~~~~~~^
+        nb,
+        ^^^
+    ...<4 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/root/bnn/venv/lib/python3.13/site-packages/nbclient/client.py", line 1323, in execute
+    return NotebookClient(nb=nb, resources=resources, km=km, **kwargs).execute()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/bnn/venv/lib/python3.13/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/root/bnn/venv/lib/python3.13/site-packages/nbclient/client.py", line 709, in async_execute
+    await self.async_execute_cell(
+        cell, index, execution_count=self.code_cells_executed + 1
+    )
+  File "/root/bnn/venv/lib/python3.13/site-packages/nbclient/client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "/root/bnn/venv/lib/python3.13/site-packages/nbclient/client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+import numpy as np
+from common import make_logistic_data, log_joint, grad_log_joint
+
+def reparam_grad_mu(mu, sigma, X, y, eps):
+    """Pathwise (reparameterization) estimator: uses d log p / dw directly for each sample."""
+    return grad_log_joint(mu + sigma * eps, X, y)
+
+def score_grad_mu(mu, sigma, X, y, eps, baseline=0.0):
+    """Score function (REINFORCE) estimator: d log q / dmu * (log p - log q - baseline)."""
+    W = mu + sigma * eps
+    log_q = -0.5 * np.sum(eps**2, axis=1) - np.sum(np.log(sigma)) - np.log(2 * np.pi)
+    f = log_joint(W, X, y) - log_q
+    return (eps / sigma) * (f - baseline)[:, None]         # d log q / dmu = (w - mu) / sigma^2
+------------------
+
+
+[31m---------------------------------------------------------------------------[39m
+[31mModuleNotFoundError[39m                       Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[1][39m[32m, line 2[39m
+[32m      1[39m [38;5;28;01mimport[39;00m numpy [38;5;28;01mas[39;00m np
+[32m----> [39m[32m2[39m [38;5;28;01mfrom[39;00m common [38;5;28;01mimport[39;00m make_logistic_data, log_joint, grad_log_joint
+[32m      3[39m 
+[32m      4[39m [38;5;28;01mdef[39;00m reparam_grad_mu(mu, sigma, X, y, eps):
+[32m      5[39m     [33m"""Pathwise (reparameterization) estimator: uses d log p / dw directly for each sample."""[39m
+
+[31mModuleNotFoundError[39m: No module named 'common'
+
