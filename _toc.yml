@@ -15,3 +15,20 @@ chapters:
       - file: ch2/markov-chain
       - file: ch2/transition-matrix
       - file: ch2/stationary-distribution
+  - file: ch3/index
+    sections:
+      - file: ch3/monte-carlo
+        sections:
+          - file: ch3/simple-distributions
+          - file: ch3/rejection-sampling
+          - file: ch3/importance-sampling
+      - file: ch3/mcmc
+        sections:
+          - file: ch3/metropolis-hastings
+          - file: ch3/gibbs-sampling
+          - file: ch3/hamiltonian-monte-carlo
+          - file: ch3/convergence
+      - file: ch3/sequential-monte-carlo
+        sections:
+          - file: ch3/particle-filter
+          - file: ch3/resampling

@@ -10,13 +10,13 @@ You'll need some basic probability, a little linear algebra, and enough Python t
 
 ## Contents
 
-Chapters 1 and 2 are ready to read. The rest is being translated from the [Korean edition](https://wikidocs.net/book/22273), which already runs through Chapter 8.
+Chapters 1 to 3 are ready to read. The rest is being translated from the [Korean edition](https://wikidocs.net/book/22273), which already runs through Chapter 8.
 
 | Chapter | What's inside |
 | --- | --- |
 | [1. Bayesian Statistics](ch1/index.md) | [Bayes' rule](ch1/bayes-rule.md), [Bayesian inference](ch1/bayesian-inference.md), [conjugate priors](ch1/conjugate-priors.md), [choosing a prior](ch1/choosing-a-prior.md), [model selection](ch1/model-selection.md), [why we need approximations](ch1/why-approximate.md) |
 | [2. Markov Chains](ch2/index.md) | [The Markov property](ch2/markov-property.md), [Markov chains](ch2/markov-chain.md), [the transition matrix](ch2/transition-matrix.md), [stationary distributions](ch2/stationary-distribution.md) |
-| 3. Sampling-Based Inference | Monte Carlo, importance sampling, MCMC, Hamiltonian Monte Carlo, particle filters |
+| [3. Sampling-Based Inference](ch3/index.md) | [Monte Carlo](ch3/monte-carlo.md), [importance sampling](ch3/importance-sampling.md), [MCMC](ch3/mcmc.md), [Hamiltonian Monte Carlo](ch3/hamiltonian-monte-carlo.md), [checking convergence](ch3/convergence.md), [particle filters](ch3/particle-filter.md) |
 | 4. Gaussian Processes | Kernels, GP regression, learning the kernel, the link to neural networks |
 | 5. Variational Inference | The ELBO, mean-field methods, the reparameterization trick, the Laplace approximation |
 | 6. Bayesian Optimization | Surrogate models, acquisition functions, hyperparameter tuning |
@@ -29,10 +29,11 @@ You don't have to read every page in order.
 
 - **New to Bayesian statistics?** Read [1.1](ch1/bayes-rule.md), [1.2](ch1/bayesian-inference.md), and [1.6](ch1/why-approximate.md).
 - **Here for Markov chains?** Start at [2.1](ch2/markov-property.md) and go straight through to [2.4](ch2/stationary-distribution.md).
+- **Want to run MCMC?** Read [3.2](ch3/mcmc.md) and [3.2.1](ch3/metropolis-hastings.md), then [3.2.4](ch3/convergence.md) to check your results.
 
 ## Setup
 
-The code in Chapters 1 and 2 needs Python with NumPy, SciPy, and Matplotlib.
+The code in Chapters 1 to 3 needs Python with NumPy, SciPy, and Matplotlib.
 
 ```bash
 pip install numpy scipy matplotlib

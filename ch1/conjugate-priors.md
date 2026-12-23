@@ -111,6 +111,6 @@ You'll see the precision-weighted average again. The Kalman filter in Chapter 8 
 
 **Most models don't have a conjugate prior, and then the posterior has no closed form.** Logistic regression is already one of them. Its likelihood is a product of sigmoid functions, and multiplying that by a Gaussian prior doesn't give any distribution with a name. Neural networks are far beyond that.
 
-There's also a risk in choosing a conjugate prior only because the math is easy: it may not say what you actually believe. Mixing several conjugate priors gives you a bit more flexibility. For most models, though, we end up needing approximations such as sampling (Chapter 3) or variational inference (Chapter 5).
+There's also a risk in choosing a conjugate prior only because the math is easy: it may not say what you actually believe. Mixing several conjugate priors gives you a bit more flexibility. For most models, though, we end up needing approximations such as sampling ([Chapter 3](../ch3/index.md)) or variational inference (Chapter 5).
 
 So how much does the choice of prior matter, and how should you make it? That's the next section.
