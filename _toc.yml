@@ -61,3 +61,14 @@ chapters:
           - file: ch5/black-box-vi
       - file: ch5/stochastic-and-amortized-vi
       - file: ch5/laplace-approximation
+  - file: ch6/index
+    sections:
+      - file: ch6/what-is-bo
+      - file: ch6/surrogate-models
+      - file: ch6/acquisition-functions
+        sections:
+          - file: ch6/expected-improvement
+          - file: ch6/upper-confidence-bound
+          - file: ch6/thompson-sampling
+      - file: ch6/comparing-acquisition-functions
+      - file: ch6/hyperparameter-tuning

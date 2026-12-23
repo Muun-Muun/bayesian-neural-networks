@@ -4,7 +4,7 @@ logo: ""
 only_build_toc_files: true
 execute:
   execute_notebooks: force
-  timeout: 60
+  timeout: 300
 parse:
   myst_enable_extensions: [amsmath, dollarmath, colon_fence, deflist]
 html:

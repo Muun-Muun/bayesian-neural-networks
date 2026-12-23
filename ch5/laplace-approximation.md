@@ -113,4 +113,4 @@ VI did well here because we used a full covariance and the posterior has a singl
 
 They can also work together. You might start MCMC from a variational solution, or use MCMC to check how far off a variational approximation is. All three come back in Chapter 7 for Bayesian neural networks, along with ways to make them work on millions of weights.
 
-Before that, we'll take the Gaussian processes from Chapter 4 and put them to work on a practical problem: deciding which experiment to run next. That's Bayesian optimization, in Chapter 6.
+Before that, we'll take the Gaussian processes from Chapter 4 and put them to work on a practical problem: deciding which experiment to run next. That's [Bayesian optimization](../ch6/index.md), in Chapter 6.
