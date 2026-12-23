@@ -1,0 +1,630 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>4.3.2 Weight Space and Function Space &#8212; The Basic: Bayesian Neural Networks</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=3261a3f2" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch4/weight-space';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/mathjax/tex-mml-chtml.js?v=cadf963e"></script>
+    <script src="../_static/mathjax/input/tex/extensions/colortbl.js?v=ba050ea3"></script>
+    <script src="../_static/mathjax/input/tex/extensions/noundefined.js?v=65a8a885"></script>
+    <script src="../_static/mathjax/input/tex/extensions/mathtools.js?v=bddee611"></script>
+    <script src="../_static/mathjax/input/tex/extensions/textcomp.js?v=348920d7"></script>
+    <script src="../_static/mathjax/input/tex/extensions/noerrors.js?v=b1a2bfd9"></script>
+    <script src="../_static/mathjax/input/tex/extensions/textmacros.js?v=3b41de77"></script>
+    <script src="../_static/mathjax/input/tex/extensions/upgreek.js?v=dff73ccc"></script>
+    <script src="../_static/mathjax/input/tex/extensions/newcommand.js?v=5bfe4435"></script>
+    <script src="../_static/mathjax/input/tex/extensions/extpfeil.js?v=fa6ebf59"></script>
+    <script src="../_static/mathjax/input/tex/extensions/configmacros.js?v=4d4ebb2a"></script>
+    <script src="../_static/mathjax/input/tex/extensions/tagformat.js?v=86c0eae3"></script>
+    <script src="../_static/mathjax/input/tex/extensions/colorv2.js?v=2f91c6d6"></script>
+    <script src="../_static/mathjax/input/tex/extensions/autoload.js?v=85545ff9"></script>
+    <script src="../_static/mathjax/input/tex/extensions/braket.js?v=e223ba36"></script>
+    <script src="../_static/mathjax/input/tex/extensions/centernot.js?v=8b397357"></script>
+    <script src="../_static/mathjax/input/tex/extensions/bbox.js?v=e139fad4"></script>
+    <script src="../_static/mathjax/input/tex/extensions/ams.js?v=e072772d"></script>
+    <script src="../_static/mathjax/input/tex/extensions/enclose.js?v=174a690e"></script>
+    <script src="../_static/mathjax/input/tex/extensions/action.js?v=696f1726"></script>
+    <script src="../_static/mathjax/input/tex/extensions/empheq.js?v=a3057101"></script>
+    <script src="../_static/mathjax/input/tex/extensions/gensymb.js?v=dbc924b9"></script>
+    <script src="../_static/mathjax/input/tex/extensions/cases.js?v=7994adbb"></script>
+    <script src="../_static/mathjax/input/tex/extensions/verb.js?v=7b03c849"></script>
+    <script src="../_static/mathjax/input/tex/extensions/color.js?v=e9a3d36a"></script>
+    <script src="../_static/mathjax/input/tex/extensions/physics.js?v=ba06b423"></script>
+    <script src="../_static/mathjax/input/tex/extensions/boldsymbol.js?v=0b4e2edd"></script>
+    <script src="../_static/mathjax/input/tex/extensions/all-packages.js?v=c9f6a57a"></script>
+    <script src="../_static/mathjax/input/tex/extensions/unicode.js?v=e32cd835"></script>
+    <script src="../_static/mathjax/input/tex/extensions/amscd.js?v=dba1eb34"></script>
+    <script src="../_static/mathjax/input/tex/extensions/bussproofs.js?v=d566b2bd"></script>
+    <script src="../_static/mathjax/input/tex/extensions/setoptions.js?v=ec447207"></script>
+    <script src="../_static/mathjax/input/tex/extensions/mhchem.js?v=41650ffb"></script>
+    <script src="../_static/mathjax/input/tex/extensions/require.js?v=9fb67e91"></script>
+    <script src="../_static/mathjax/input/tex/extensions/html.js?v=64a89671"></script>
+    <script src="../_static/mathjax/input/tex/extensions/cancel.js?v=b37feaa7"></script>
+    <link rel="canonical" href="https://muun-muun.github.io/bayesian-neural-networks/ch4/weight-space.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="4.3.3 The Marginal Likelihood" href="marginal-likelihood.html" />
+    <link rel="prev" title="4.3.1 Making Predictions" href="predictions.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">The Basic: Bayesian Neural Networks</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    The Basic: Bayesian Neural Networks
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/index.html">1. Bayesian Statistics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/bayes-rule.html">1.1 Bayes’ Rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/bayesian-inference.html">1.2 Bayesian Inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/conjugate-priors.html">1.3 Conjugate Priors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/choosing-a-prior.html">1.4 Choosing a Prior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/model-selection.html">1.5 Bayesian Model Selection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/why-approximate.html">1.6 Why We Need Approximations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch2/index.html">2. Markov Chains</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/markov-property.html">2.1 The Markov Property</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/markov-chain.html">2.2 Markov Chains</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/transition-matrix.html">2.3 The Transition Kernel and Transition Matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/stationary-distribution.html">2.4 The Stationary Distribution</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch3/index.html">3. Sampling-Based Inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch3/monte-carlo.html">3.1 Monte Carlo</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/simple-distributions.html">3.1.1 Sampling from Simple Distributions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/rejection-sampling.html">3.1.2 Rejection Sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/importance-sampling.html">3.1.3 Importance Sampling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch3/mcmc.html">3.2 Markov Chain Monte Carlo</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/metropolis-hastings.html">3.2.1 Metropolis-Hastings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/gibbs-sampling.html">3.2.2 Gibbs Sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/hamiltonian-monte-carlo.html">3.2.3 Hamiltonian Monte Carlo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/convergence.html">3.2.4 MCMC Convergence</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch3/sequential-monte-carlo.html">3.3 Sequential Monte Carlo</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/particle-filter.html">3.3.1 The Particle Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/resampling.html">3.3.2 Resampling Methods</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">4. Gaussian Processes</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="what-is-a-gp.html">4.1 What Is a Gaussian Process?</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="kernels.html">4.2 Kernels</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="stationary-kernels.html">4.2.1 Stationary Kernels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="combining-kernels.html">4.2.2 Combining Kernels</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="gp-regression.html">4.3 GP Regression</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="predictions.html">4.3.1 Making Predictions</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">4.3.2 Weight Space and Function Space</a></li>
+<li class="toctree-l3"><a class="reference internal" href="marginal-likelihood.html">4.3.3 The Marginal Likelihood</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="learning-the-kernel.html">4.4 Learning the Kernel</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="hyperparameters.html">4.4.1 Estimating Hyperparameters</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="gps-and-neural-networks.html">4.5 Gaussian Processes and Neural Networks</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>4.3.2 Weight Space and Function Space</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#is-bayesian-linear-regression-a-gp">Is Bayesian linear regression a GP?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#so-which-one-should-you-use">So which one should you use?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#can-you-mix-a-kernel-with-a-parametric-model">Can you mix a kernel with a parametric model?</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="weight-space-and-function-space">
+<h1>4.3.2 Weight Space and Function Space<a class="headerlink" href="#weight-space-and-function-space" title="Link to this heading">#</a></h1>
+<p>There are two ways to look at the same model. In the <strong>weight space</strong> view, you put a prior on the weights of some features and find the posterior of the weights. In the <strong>function space</strong> view, you put a Gaussian process prior on the function itself. If the kernel matches the features, the two views give exactly the same predictions.</p>
+<p>You can describe a drive across the country in two ways. You can list the pieces: take this highway for so many miles, then get off at that exit. Or you can draw the route on a map. It’s the same drive either way. Weight space and function space are like that too.</p>
+<section id="is-bayesian-linear-regression-a-gp">
+<h2>Is Bayesian linear regression a GP?<a class="headerlink" href="#is-bayesian-linear-regression-a-gp" title="Link to this heading">#</a></h2>
+<p>Take linear regression with a feature vector <span class="math notranslate nohighlight">\(\boldsymbol{\phi}(\mathbf{x}) \in \mathbb{R}^D\)</span>, so <span class="math notranslate nohighlight">\(f(\mathbf{x}) = \mathbf{w}^\top\boldsymbol{\phi}(\mathbf{x})\)</span>, and put the prior <span class="math notranslate nohighlight">\(\mathbf{w} \sim \mathcal{N}(\mathbf{0}, \boldsymbol{\Sigma}_w)\)</span> on the weights. The function values are a linear transformation of a Gaussian, so they’re Gaussian as well.</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbb{E}[f(\mathbf{x})] = 0, \qquad \mathrm{Cov}[f(\mathbf{x}), f(\mathbf{x}')] = \boldsymbol{\phi}(\mathbf{x})^\top\boldsymbol{\Sigma}_w\,\boldsymbol{\phi}(\mathbf{x}')
+\]</div>
+<p><strong>So yes. Bayesian linear regression is a Gaussian process with the kernel <span class="math notranslate nohighlight">\(K(\mathbf{x}, \mathbf{x}') = \boldsymbol{\phi}(\mathbf{x})^\top\boldsymbol{\Sigma}_w\boldsymbol{\phi}(\mathbf{x}')\)</span>.</strong> That means both calculations have to give the same predictive distribution.</p>
+<p>In weight space, you find the posterior of the weights, <span class="math notranslate nohighlight">\(p(\mathbf{w} \mid \mathcal{D}) = \mathcal{N}(\mathbf{w} \mid \mathbf{A}^{-1}\boldsymbol{\Phi}^\top\mathbf{y}/\sigma_y^2,\ \mathbf{A}^{-1})\)</span>, with <span class="math notranslate nohighlight">\(\mathbf{A} = \boldsymbol{\Phi}^\top\boldsymbol{\Phi}/\sigma_y^2 + \boldsymbol{\Sigma}_w^{-1}\)</span>. That involves a <span class="math notranslate nohighlight">\(D \times D\)</span> matrix. In function space, you solve with the <span class="math notranslate nohighlight">\(N \times N\)</span> matrix <span class="math notranslate nohighlight">\(\mathbf{K}_\sigma\)</span>. You can prove they agree with the matrix inversion lemma (the Woodbury identity). Here, we’ll just check with numbers.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">features</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Features phi(x) = [1, x, x^2, sin x]."""</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">)],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">blr_predict</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">Xs</span><span class="p">,</span> <span class="n">Sigma_w</span><span class="p">,</span> <span class="n">noise_var</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Weight space: find the posterior of the weights, then predict. Inverts a D x D matrix."""</span>
+    <span class="n">P</span><span class="p">,</span> <span class="n">Ps</span> <span class="o">=</span> <span class="n">features</span><span class="p">(</span><span class="n">X</span><span class="p">),</span> <span class="n">features</span><span class="p">(</span><span class="n">Xs</span><span class="p">)</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">P</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">P</span> <span class="o">/</span> <span class="n">noise_var</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">Sigma_w</span><span class="p">)</span>
+    <span class="n">A_inv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+    <span class="n">w_mean</span> <span class="o">=</span> <span class="n">A_inv</span> <span class="o">@</span> <span class="n">P</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">y</span> <span class="o">/</span> <span class="n">noise_var</span>
+    <span class="k">return</span> <span class="n">Ps</span> <span class="o">@</span> <span class="n">w_mean</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s2">"ij,jk,ik-&gt;i"</span><span class="p">,</span> <span class="n">Ps</span><span class="p">,</span> <span class="n">A_inv</span><span class="p">,</span> <span class="n">Ps</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">gp_predict</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">Xs</span><span class="p">,</span> <span class="n">Sigma_w</span><span class="p">,</span> <span class="n">noise_var</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Function space: GP prediction with the kernel K(x, x') = phi(x)^T Sigma_w phi(x'). Solves with an N x N matrix."""</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">features</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">@</span> <span class="n">Sigma_w</span> <span class="o">@</span> <span class="n">features</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+    <span class="n">K</span> <span class="o">=</span> <span class="n">k</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span> <span class="o">+</span> <span class="n">noise_var</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">))</span>
+    <span class="n">Ks</span> <span class="o">=</span> <span class="n">k</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Xs</span><span class="p">)</span>
+    <span class="n">mean</span> <span class="o">=</span> <span class="n">Ks</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+    <span class="n">var</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">k</span><span class="p">(</span><span class="n">Xs</span><span class="p">,</span> <span class="n">Xs</span><span class="p">))</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">Ks</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">K</span><span class="p">,</span> <span class="n">Ks</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">mean</span><span class="p">,</span> <span class="n">var</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>We’ll use the four features <span class="math notranslate nohighlight">\([1, x, x^2, \sin x]\)</span> and 30 data points.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">30</span><span class="p">);</span> <span class="n">y</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">X</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">X</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.3</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
+<span class="n">Xs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span>
+<span class="n">Sigma_w</span><span class="p">,</span> <span class="n">noise_var</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]),</span> <span class="mf">0.09</span>
+
+<span class="n">m1</span><span class="p">,</span> <span class="n">v1</span> <span class="o">=</span> <span class="n">blr_predict</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">Xs</span><span class="p">,</span> <span class="n">Sigma_w</span><span class="p">,</span> <span class="n">noise_var</span><span class="p">)</span>
+<span class="n">m2</span><span class="p">,</span> <span class="n">v2</span> <span class="o">=</span> <span class="n">gp_predict</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">Xs</span><span class="p">,</span> <span class="n">Sigma_w</span><span class="p">,</span> <span class="n">noise_var</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"max |mean difference|     = </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">m1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">m2</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"max |variance difference| = </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">v1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">v2</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>max |mean difference|     = 1.2e-13
+max |variance difference| = 6.6e-14
+</pre></div>
+</div>
+</div>
+</div>
+<p>The means and the variances differ by about <span class="math notranslate nohighlight">\(10^{-13}\)</span>. Apart from rounding error, they’re identical.</p>
+</section>
+<section id="so-which-one-should-you-use">
+<h2>So which one should you use?<a class="headerlink" href="#so-which-one-should-you-use" title="Link to this heading">#</a></h2>
+<p><strong>If you have fewer features than data points (<span class="math notranslate nohighlight">\(D &lt; N\)</span>), weight space is cheaper. If you have fewer data points than features (<span class="math notranslate nohighlight">\(N &lt; D\)</span>), function space is.</strong> Weight space costs <span class="math notranslate nohighlight">\(O(ND^2 + D^3)\)</span>, and function space costs <span class="math notranslate nohighlight">\(O(N^3)\)</span>. The RBF kernel is an inner product of infinitely many features, so you can’t compute it in weight space at all. Function space is the only way. That’s the biggest reason to use kernels. In the other direction, with hundreds of thousands of data points, people approximate the kernel with a finite number of random features and work in weight space.</p>
+</section>
+<section id="can-you-mix-a-kernel-with-a-parametric-model">
+<h2>Can you mix a kernel with a parametric model?<a class="headerlink" href="#can-you-mix-a-kernel-with-a-parametric-model" title="Link to this heading">#</a></h2>
+<p>Sometimes you know the overall shape of a function, a straight line for example, and only want to be flexible about the smaller variations around it. <strong>A semiparametric GP is a parametric model plus a Gaussian process.</strong></p>
+<div class="math notranslate nohighlight">
+\[
+g(\mathbf{x}) = \boldsymbol{\beta}^\top\boldsymbol{\phi}(\mathbf{x}) + f(\mathbf{x}), \qquad f \sim \mathcal{GP}(0, K), \qquad \boldsymbol{\beta} \sim \mathcal{N}(\mathbf{b}, \mathbf{B})
+\]</div>
+<p>Integrate out <span class="math notranslate nohighlight">\(\boldsymbol{\beta}\)</span>, and <span class="math notranslate nohighlight">\(g\)</span> is a Gaussian process too.</p>
+<div class="math notranslate nohighlight">
+\[
+g \sim \mathcal{GP}\big(\boldsymbol{\phi}(\mathbf{x})^\top\mathbf{b},\ K(\mathbf{x}, \mathbf{x}') + \boldsymbol{\phi}(\mathbf{x})^\top\mathbf{B}\,\boldsymbol{\phi}(\mathbf{x}')\big)
+\]</div>
+<p>This is what we said about <a class="reference internal" href="combining-kernels.html"><span class="std std-doc">adding kernels</span></a>: it means adding two functions. Outside the range of the data, <span class="math notranslate nohighlight">\(f\)</span> goes back to 0 but the parametric part stays, so this model extrapolates more sensibly than a plain GP.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>These two views matter for Bayesian neural networks as well. Putting a prior on the weights of a network is the weight space view. Asking what kind of functions that prior produces is the function space view. When the network is infinitely wide, the answer is a Gaussian process, as we’ll see in <a class="reference internal" href="gps-and-neural-networks.html"><span class="std std-doc">Section 4.5</span></a>.</p>
+</div>
+<p>So far, we’ve taken the hyperparameters as given. To judge whether they’re any good, we need the <a class="reference internal" href="marginal-likelihood.html"><span class="std std-doc">marginal likelihood</span></a>.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch4"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="predictions.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">4.3.1 Making Predictions</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="marginal-likelihood.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">4.3.3 The Marginal Likelihood</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#is-bayesian-linear-regression-a-gp">Is Bayesian linear regression a GP?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#so-which-one-should-you-use">So which one should you use?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#can-you-mix-a-kernel-with-a-parametric-model">Can you mix a kernel with a parametric model?</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Yunjung Kim
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

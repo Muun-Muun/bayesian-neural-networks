@@ -291,6 +291,26 @@
 </details></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="ch4/index.html">4. Gaussian Processes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch4/what-is-a-gp.html">4.1 What Is a Gaussian Process?</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="ch4/kernels.html">4.2 Kernels</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="ch4/stationary-kernels.html">4.2.1 Stationary Kernels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch4/combining-kernels.html">4.2.2 Combining Kernels</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="ch4/gp-regression.html">4.3 GP Regression</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="ch4/predictions.html">4.3.1 Making Predictions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch4/weight-space.html">4.3.2 Weight Space and Function Space</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch4/marginal-likelihood.html">4.3.3 The Marginal Likelihood</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="ch4/learning-the-kernel.html">4.4 Learning the Kernel</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="ch4/hyperparameters.html">4.4.1 Estimating Hyperparameters</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="ch4/gps-and-neural-networks.html">4.5 Gaussian Processes and Neural Networks</a></li>
+</ul>
+</details></li>
 </ul>
 
     </div>
@@ -412,7 +432,7 @@
 <p>You’ll need some basic probability, a little linear algebra, and enough Python to read short functions. Every method comes with code you can run yourself.</p>
 <section id="contents">
 <h2>Contents<a class="headerlink" href="#contents" title="Link to this heading">#</a></h2>
-<p>Chapters 1 to 3 are ready to read. The rest is being translated from the <a class="reference external" href="https://wikidocs.net/book/22273">Korean edition</a>, which already runs through Chapter 8.</p>
+<p>Chapters 1 to 4 are ready to read. The rest is being translated from the <a class="reference external" href="https://wikidocs.net/book/22273">Korean edition</a>, which already runs through Chapter 8.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Chapter</p></th>
@@ -429,8 +449,8 @@
 <tr class="row-even"><td><p><a class="reference internal" href="ch3/index.html"><span class="std std-doc">3. Sampling-Based Inference</span></a></p></td>
 <td><p><a class="reference internal" href="ch3/monte-carlo.html"><span class="std std-doc">Monte Carlo</span></a>, <a class="reference internal" href="ch3/importance-sampling.html"><span class="std std-doc">importance sampling</span></a>, <a class="reference internal" href="ch3/mcmc.html"><span class="std std-doc">MCMC</span></a>, <a class="reference internal" href="ch3/hamiltonian-monte-carlo.html"><span class="std std-doc">Hamiltonian Monte Carlo</span></a>, <a class="reference internal" href="ch3/convergence.html"><span class="std std-doc">checking convergence</span></a>, <a class="reference internal" href="ch3/particle-filter.html"><span class="std std-doc">particle filters</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>4. Gaussian Processes</p></td>
-<td><p>Kernels, GP regression, learning the kernel, the link to neural networks</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="ch4/index.html"><span class="std std-doc">4. Gaussian Processes</span></a></p></td>
+<td><p><a class="reference internal" href="ch4/what-is-a-gp.html"><span class="std std-doc">What a GP is</span></a>, <a class="reference internal" href="ch4/kernels.html"><span class="std std-doc">kernels</span></a>, <a class="reference internal" href="ch4/gp-regression.html"><span class="std std-doc">GP regression</span></a>, <a class="reference internal" href="ch4/learning-the-kernel.html"><span class="std std-doc">learning the kernel</span></a>, <a class="reference internal" href="ch4/gps-and-neural-networks.html"><span class="std std-doc">the link to neural networks</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p>5. Variational Inference</p></td>
 <td><p>The ELBO, mean-field methods, the reparameterization trick, the Laplace approximation</p></td>
@@ -455,11 +475,12 @@
 <li><p><strong>New to Bayesian statistics?</strong> Read <a class="reference internal" href="ch1/bayes-rule.html"><span class="std std-doc">1.1</span></a>, <a class="reference internal" href="ch1/bayesian-inference.html"><span class="std std-doc">1.2</span></a>, and <a class="reference internal" href="ch1/why-approximate.html"><span class="std std-doc">1.6</span></a>.</p></li>
 <li><p><strong>Here for Markov chains?</strong> Start at <a class="reference internal" href="ch2/markov-property.html"><span class="std std-doc">2.1</span></a> and go straight through to <a class="reference internal" href="ch2/stationary-distribution.html"><span class="std std-doc">2.4</span></a>.</p></li>
 <li><p><strong>Want to run MCMC?</strong> Read <a class="reference internal" href="ch3/mcmc.html"><span class="std std-doc">3.2</span></a> and <a class="reference internal" href="ch3/metropolis-hastings.html"><span class="std std-doc">3.2.1</span></a>, then <a class="reference internal" href="ch3/convergence.html"><span class="std std-doc">3.2.4</span></a> to check your results.</p></li>
+<li><p><strong>Interested in Gaussian processes?</strong> Chapter 4 stands mostly on its own. Start at <a class="reference internal" href="ch4/what-is-a-gp.html"><span class="std std-doc">4.1</span></a>.</p></li>
 </ul>
 </section>
 <section id="setup">
 <h2>Setup<a class="headerlink" href="#setup" title="Link to this heading">#</a></h2>
-<p>The code in Chapters 1 to 3 needs Python with NumPy, SciPy, and Matplotlib.</p>
+<p>The code in Chapters 1 to 4 needs Python with NumPy, SciPy, and Matplotlib.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>numpy<span class="w"> </span>scipy<span class="w"> </span>matplotlib
 </pre></div>
 </div>

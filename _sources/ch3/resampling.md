@@ -190,4 +190,4 @@ With the threshold at $N/2$, the filter resamples at only 32 of the 50 steps, an
 The observations in this example are fairly precise, so the weights become uneven quickly. When observations are less precise, the ESS falls more slowly, and you save even more resampling steps.
 :::
 
-That brings us to the end of the chapter. You now have three ways to draw samples: independently, by following a Markov chain, and by carrying a set of particles through time. Chapter 4 takes up a very different kind of model, one that puts a probability distribution over whole functions.
+That brings us to the end of the chapter. You now have three ways to draw samples: independently, by following a Markov chain, and by carrying a set of particles through time. [Chapter 4](../ch4/index.md) takes up a very different kind of model, one that puts a probability distribution over whole functions.
