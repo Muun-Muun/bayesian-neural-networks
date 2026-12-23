@@ -103,6 +103,7 @@
     <link rel="canonical" href="https://muun-muun.github.io/bayesian-neural-networks/ch6/hyperparameter-tuning.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="7. Bayesian Neural Networks" href="../ch7/index.html" />
     <link rel="prev" title="6.4 Comparing Acquisition Functions" href="comparing-acquisition-functions.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -336,6 +337,33 @@
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="comparing-acquisition-functions.html">6.4 Comparing Acquisition Functions</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">6.5 Hyperparameter Tuning</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch7/index.html">7. Bayesian Neural Networks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/what-is-a-bnn.html">7.1 What Is a Bayesian Neural Network?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/weight-priors.html">7.2 Choosing a Prior for the Weights</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch7/approximating-the-posterior.html">7.3 Approximating the Posterior</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch7/laplace.html">7.3.1 The Laplace Approximation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch7/bayes-by-backprop.html">7.3.2 Bayes by Backprop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch7/mc-dropout.html">7.3.3 MC Dropout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch7/deep-ensembles.html">7.3.4 Deep Ensembles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch7/hmc-and-sgld.html">7.3.5 Sampling with HMC and SGLD</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/evaluating-uncertainty.html">7.4 Evaluating Uncertainty</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch8/index.html">8. State-Space Models and the Kalman Filter</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/state-space-models.html">8.1 State-Space Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/filtering-and-smoothing.html">8.2 Filtering and Smoothing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/kalman-filter.html">8.3 The Kalman Filter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/kalman-smoother.html">8.4 The Kalman Smoother</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch8/nonlinear-filters.html">8.5 Nonlinear Kalman Filters</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch8/extended-kalman-filter.html">8.5.1 The Extended Kalman Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch8/unscented-kalman-filter.html">8.5.2 The Unscented Kalman Filter</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/orbit-determination.html">8.6 Example: Orbit Determination</a></li>
 </ul>
 </details></li>
 </ul>
@@ -592,7 +620,7 @@
 <p class="admonition-title">Note</p>
 <p>Bergstra and Bengio (2012) explain why random search beats grid search, and Snoek, Larochelle, and Adams (2012) show how to use Bayesian optimization to tune machine learning models. This chapter is based on Section 6.6 of Murphy (2023). To go deeper, try <em>Bayesian Optimization</em> by Garnett (2023).</p>
 </div>
-<p>That’s the end of Bayesian optimization. In Chapter 7, we’ll take everything we’ve learned so far and apply it to the weights of a neural network.</p>
+<p>That’s the end of Bayesian optimization. In <a class="reference internal" href="../ch7/index.html"><span class="std std-doc">Chapter 7</span></a>, we’ll take everything we’ve learned so far and apply it to the weights of a neural network.</p>
 </section>
 </section>
 
@@ -634,6 +662,15 @@
         <p class="prev-next-subtitle">previous</p>
         <p class="prev-next-title">6.4 Comparing Acquisition Functions</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="../ch7/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">7. Bayesian Neural Networks</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>

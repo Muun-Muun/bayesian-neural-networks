@@ -339,6 +339,33 @@
 <li class="toctree-l2"><a class="reference internal" href="../ch6/hyperparameter-tuning.html">6.5 Hyperparameter Tuning</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch7/index.html">7. Bayesian Neural Networks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/what-is-a-bnn.html">7.1 What Is a Bayesian Neural Network?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/weight-priors.html">7.2 Choosing a Prior for the Weights</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch7/approximating-the-posterior.html">7.3 Approximating the Posterior</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch7/laplace.html">7.3.1 The Laplace Approximation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch7/bayes-by-backprop.html">7.3.2 Bayes by Backprop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch7/mc-dropout.html">7.3.3 MC Dropout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch7/deep-ensembles.html">7.3.4 Deep Ensembles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch7/hmc-and-sgld.html">7.3.5 Sampling with HMC and SGLD</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch7/evaluating-uncertainty.html">7.4 Evaluating Uncertainty</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch8/index.html">8. State-Space Models and the Kalman Filter</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/state-space-models.html">8.1 State-Space Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/filtering-and-smoothing.html">8.2 Filtering and Smoothing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/kalman-filter.html">8.3 The Kalman Filter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/kalman-smoother.html">8.4 The Kalman Smoother</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch8/nonlinear-filters.html">8.5 Nonlinear Kalman Filters</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch8/extended-kalman-filter.html">8.5.1 The Extended Kalman Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch8/unscented-kalman-filter.html">8.5.2 The Unscented Kalman Filter</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch8/orbit-determination.html">8.6 Example: Orbit Determination</a></li>
+</ul>
+</details></li>
 </ul>
 
     </div>
@@ -531,9 +558,9 @@ q(\boldsymbol{\theta}) = \mathcal{N}\big(\boldsymbol{\theta} \mid \hat{\boldsymb
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>MCMC    : mean = (3.23, -0.25), std = (1.20, 0.68), corr = -0.16, time = 3.41 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>MCMC    : mean = (3.23, -0.25), std = (1.20, 0.68), corr = -0.16, time = 3.85 s
 Laplace : mean = (2.84, -0.22), std = (1.15, 0.64), corr = -0.17, time = 0.00 s
-VI      : mean = (3.25, -0.26), std = (1.19, 0.68), corr = -0.12, time = 0.15 s
+VI      : mean = (3.25, -0.26), std = (1.19, 0.68), corr = -0.12, time = 0.14 s
 skewness of w_1 in MCMC samples = 0.38 (a Gaussian has 0)
 </pre></div>
 </div>
@@ -583,7 +610,7 @@ skewness of w_1 in MCMC samples = 0.38 (a Gaussian has 0)
 </tbody>
 </table>
 </div>
-<p>They can also work together. You might start MCMC from a variational solution, or use MCMC to check how far off a variational approximation is. All three come back in Chapter 7 for Bayesian neural networks, along with ways to make them work on millions of weights.</p>
+<p>They can also work together. You might start MCMC from a variational solution, or use MCMC to check how far off a variational approximation is. All three come back in <a class="reference internal" href="../ch7/index.html"><span class="std std-doc">Chapter 7</span></a> for Bayesian neural networks, along with ways to make them work on millions of weights.</p>
 <p>Before that, we’ll take the Gaussian processes from Chapter 4 and put them to work on a practical problem: deciding which experiment to run next. That’s <a class="reference internal" href="../ch6/index.html"><span class="std std-doc">Bayesian optimization</span></a>, in Chapter 6.</p>
 </section>
 </section>

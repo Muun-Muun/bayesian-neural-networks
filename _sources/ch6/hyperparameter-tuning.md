@@ -116,4 +116,4 @@ Here's a rough guide to when it's worth it.
 Bergstra and Bengio (2012) explain why random search beats grid search, and Snoek, Larochelle, and Adams (2012) show how to use Bayesian optimization to tune machine learning models. This chapter is based on Section 6.6 of Murphy (2023). To go deeper, try *Bayesian Optimization* by Garnett (2023).
 :::
 
-That's the end of Bayesian optimization. In Chapter 7, we'll take everything we've learned so far and apply it to the weights of a neural network.
+That's the end of Bayesian optimization. In [Chapter 7](../ch7/index.md), we'll take everything we've learned so far and apply it to the weights of a neural network.

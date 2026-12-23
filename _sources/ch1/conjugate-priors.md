@@ -104,7 +104,7 @@ print("posterior mean:", np.round(alpha_post / alpha_post.sum(), 3))
 Three never came up in 10 rolls, but the posterior mean gives it a probability of about 0.06 instead of zero.
 
 :::{note}
-You'll see the precision-weighted average again. The Kalman filter in Chapter 8 repeats this same update at every time step, blending a prediction with a new measurement.
+You'll see the precision-weighted average again. The [Kalman filter](../ch8/kalman-filter.md) in Chapter 8 repeats this same update at every time step, blending a prediction with a new measurement.
 :::
 
 ## What if there's no conjugate prior?

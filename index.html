@@ -340,6 +340,33 @@
 <li class="toctree-l2"><a class="reference internal" href="ch6/hyperparameter-tuning.html">6.5 Hyperparameter Tuning</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="ch7/index.html">7. Bayesian Neural Networks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch7/what-is-a-bnn.html">7.1 What Is a Bayesian Neural Network?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch7/weight-priors.html">7.2 Choosing a Prior for the Weights</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="ch7/approximating-the-posterior.html">7.3 Approximating the Posterior</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="ch7/laplace.html">7.3.1 The Laplace Approximation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch7/bayes-by-backprop.html">7.3.2 Bayes by Backprop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch7/mc-dropout.html">7.3.3 MC Dropout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch7/deep-ensembles.html">7.3.4 Deep Ensembles</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch7/hmc-and-sgld.html">7.3.5 Sampling with HMC and SGLD</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="ch7/evaluating-uncertainty.html">7.4 Evaluating Uncertainty</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="ch8/index.html">8. State-Space Models and the Kalman Filter</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="ch8/state-space-models.html">8.1 State-Space Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch8/filtering-and-smoothing.html">8.2 Filtering and Smoothing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch8/kalman-filter.html">8.3 The Kalman Filter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ch8/kalman-smoother.html">8.4 The Kalman Smoother</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="ch8/nonlinear-filters.html">8.5 Nonlinear Kalman Filters</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="ch8/extended-kalman-filter.html">8.5.1 The Extended Kalman Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch8/unscented-kalman-filter.html">8.5.2 The Unscented Kalman Filter</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="ch8/orbit-determination.html">8.6 Example: Orbit Determination</a></li>
+</ul>
+</details></li>
 </ul>
 
     </div>
@@ -461,7 +488,7 @@
 <p>You’ll need some basic probability, a little linear algebra, and enough Python to read short functions. Every method comes with code you can run yourself.</p>
 <section id="contents">
 <h2>Contents<a class="headerlink" href="#contents" title="Link to this heading">#</a></h2>
-<p>Chapters 1 to 6 are ready to read. The rest is being translated from the <a class="reference external" href="https://wikidocs.net/book/22273">Korean edition</a>, which already runs through Chapter 8.</p>
+<p>All eight chapters are here. There’s also a <a class="reference external" href="https://wikidocs.net/book/22273">Korean edition</a>.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head"><p>Chapter</p></th>
@@ -487,11 +514,11 @@
 <tr class="row-odd"><td><p><a class="reference internal" href="ch6/index.html"><span class="std std-doc">6. Bayesian Optimization</span></a></p></td>
 <td><p><a class="reference internal" href="ch6/surrogate-models.html"><span class="std std-doc">Surrogate models</span></a>, <a class="reference internal" href="ch6/acquisition-functions.html"><span class="std std-doc">acquisition functions</span></a>, <a class="reference internal" href="ch6/comparing-acquisition-functions.html"><span class="std std-doc">comparing them</span></a>, <a class="reference internal" href="ch6/hyperparameter-tuning.html"><span class="std std-doc">hyperparameter tuning</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p>7. Bayesian Neural Networks</p></td>
-<td><p>Weight priors, Bayes by Backprop, MC dropout, deep ensembles, HMC and SGLD, calibration</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="ch7/index.html"><span class="std std-doc">7. Bayesian Neural Networks</span></a></p></td>
+<td><p><a class="reference internal" href="ch7/weight-priors.html"><span class="std std-doc">Weight priors</span></a>, <a class="reference internal" href="ch7/laplace.html"><span class="std std-doc">the Laplace approximation</span></a>, <a class="reference internal" href="ch7/bayes-by-backprop.html"><span class="std std-doc">Bayes by Backprop</span></a>, <a class="reference internal" href="ch7/mc-dropout.html"><span class="std std-doc">MC dropout</span></a>, <a class="reference internal" href="ch7/deep-ensembles.html"><span class="std std-doc">deep ensembles</span></a>, <a class="reference internal" href="ch7/hmc-and-sgld.html"><span class="std std-doc">HMC and SGLD</span></a>, <a class="reference internal" href="ch7/evaluating-uncertainty.html"><span class="std std-doc">calibration</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>8. State-Space Models and the Kalman Filter</p></td>
-<td><p>Filtering and smoothing, the Kalman filter, EKF and UKF, orbit determination</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="ch8/index.html"><span class="std std-doc">8. State-Space Models and the Kalman Filter</span></a></p></td>
+<td><p><a class="reference internal" href="ch8/filtering-and-smoothing.html"><span class="std std-doc">Filtering and smoothing</span></a>, <a class="reference internal" href="ch8/kalman-filter.html"><span class="std std-doc">the Kalman filter</span></a>, <a class="reference internal" href="ch8/extended-kalman-filter.html"><span class="std std-doc">EKF</span></a> and <a class="reference internal" href="ch8/unscented-kalman-filter.html"><span class="std std-doc">UKF</span></a>, <a class="reference internal" href="ch8/orbit-determination.html"><span class="std std-doc">orbit determination</span></a></p></td>
 </tr>
 </tbody>
 </table>
@@ -505,11 +532,13 @@
 <li><p><strong>Here for Markov chains?</strong> Start at <a class="reference internal" href="ch2/markov-property.html"><span class="std std-doc">2.1</span></a> and go straight through to <a class="reference internal" href="ch2/stationary-distribution.html"><span class="std std-doc">2.4</span></a>.</p></li>
 <li><p><strong>Want to run MCMC?</strong> Read <a class="reference internal" href="ch3/mcmc.html"><span class="std std-doc">3.2</span></a> and <a class="reference internal" href="ch3/metropolis-hastings.html"><span class="std std-doc">3.2.1</span></a>, then <a class="reference internal" href="ch3/convergence.html"><span class="std std-doc">3.2.4</span></a> to check your results.</p></li>
 <li><p><strong>Interested in Gaussian processes?</strong> Chapter 4 stands mostly on its own. Start at <a class="reference internal" href="ch4/what-is-a-gp.html"><span class="std std-doc">4.1</span></a>.</p></li>
+<li><p><strong>Here for Bayesian neural networks?</strong> Start at <a class="reference internal" href="ch7/what-is-a-bnn.html"><span class="std std-doc">7.1</span></a>, and use <a class="reference internal" href="ch7/approximating-the-posterior.html"><span class="std std-doc">7.3</span></a> to compare the methods.</p></li>
+<li><p><strong>Tracking something that moves?</strong> Read <a class="reference internal" href="ch8/state-space-models.html"><span class="std std-doc">8.1</span></a> to <a class="reference internal" href="ch8/kalman-filter.html"><span class="std std-doc">8.3</span></a>, then see it at work in <a class="reference internal" href="ch8/orbit-determination.html"><span class="std std-doc">8.6</span></a>.</p></li>
 </ul>
 </section>
 <section id="setup">
 <h2>Setup<a class="headerlink" href="#setup" title="Link to this heading">#</a></h2>
-<p>The code in Chapters 1 to 6 needs Python with NumPy, SciPy, and Matplotlib.</p>
+<p>The code needs Python with NumPy, SciPy, and Matplotlib. Chapter 7 also needs <a class="reference external" href="https://pytorch.org/get-started/locally/">PyTorch</a>.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>numpy<span class="w"> </span>scipy<span class="w"> </span>matplotlib
 </pre></div>
 </div>
@@ -529,6 +558,7 @@
 <li><p>Kevin P. Murphy, <em>Probabilistic Machine Learning: Advanced Topics</em>, MIT Press, 2023</p></li>
 <li><p>David M. Blei, Alp Kucukelbir, and Jon D. McAuliffe, “Variational Inference: A Review for Statisticians,” <em>Journal of the American Statistical Association</em>, 2017</p></li>
 <li><p>Roman Garnett, <em>Bayesian Optimization</em>, Cambridge University Press, 2023</p></li>
+<li><p>Simo Särkkä and Lennart Svensson, <em>Bayesian Filtering and Smoothing</em>, 2nd ed., Cambridge University Press, 2023</p></li>
 </ul>
 </section>
 <div class="toctree-wrapper compound">
