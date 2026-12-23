@@ -1,0 +1,602 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3.2 Markov Chain Monte Carlo &#8212; The Basic: Bayesian Neural Networks</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=3261a3f2" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch3/mcmc';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/mathjax/tex-mml-chtml.js?v=cadf963e"></script>
+    <script src="../_static/mathjax/input/tex/extensions/colortbl.js?v=ba050ea3"></script>
+    <script src="../_static/mathjax/input/tex/extensions/noundefined.js?v=65a8a885"></script>
+    <script src="../_static/mathjax/input/tex/extensions/mathtools.js?v=bddee611"></script>
+    <script src="../_static/mathjax/input/tex/extensions/textcomp.js?v=348920d7"></script>
+    <script src="../_static/mathjax/input/tex/extensions/noerrors.js?v=b1a2bfd9"></script>
+    <script src="../_static/mathjax/input/tex/extensions/textmacros.js?v=3b41de77"></script>
+    <script src="../_static/mathjax/input/tex/extensions/upgreek.js?v=dff73ccc"></script>
+    <script src="../_static/mathjax/input/tex/extensions/newcommand.js?v=5bfe4435"></script>
+    <script src="../_static/mathjax/input/tex/extensions/extpfeil.js?v=fa6ebf59"></script>
+    <script src="../_static/mathjax/input/tex/extensions/configmacros.js?v=4d4ebb2a"></script>
+    <script src="../_static/mathjax/input/tex/extensions/tagformat.js?v=86c0eae3"></script>
+    <script src="../_static/mathjax/input/tex/extensions/colorv2.js?v=2f91c6d6"></script>
+    <script src="../_static/mathjax/input/tex/extensions/autoload.js?v=85545ff9"></script>
+    <script src="../_static/mathjax/input/tex/extensions/braket.js?v=e223ba36"></script>
+    <script src="../_static/mathjax/input/tex/extensions/centernot.js?v=8b397357"></script>
+    <script src="../_static/mathjax/input/tex/extensions/bbox.js?v=e139fad4"></script>
+    <script src="../_static/mathjax/input/tex/extensions/ams.js?v=e072772d"></script>
+    <script src="../_static/mathjax/input/tex/extensions/enclose.js?v=174a690e"></script>
+    <script src="../_static/mathjax/input/tex/extensions/action.js?v=696f1726"></script>
+    <script src="../_static/mathjax/input/tex/extensions/empheq.js?v=a3057101"></script>
+    <script src="../_static/mathjax/input/tex/extensions/gensymb.js?v=dbc924b9"></script>
+    <script src="../_static/mathjax/input/tex/extensions/cases.js?v=7994adbb"></script>
+    <script src="../_static/mathjax/input/tex/extensions/verb.js?v=7b03c849"></script>
+    <script src="../_static/mathjax/input/tex/extensions/color.js?v=e9a3d36a"></script>
+    <script src="../_static/mathjax/input/tex/extensions/physics.js?v=ba06b423"></script>
+    <script src="../_static/mathjax/input/tex/extensions/boldsymbol.js?v=0b4e2edd"></script>
+    <script src="../_static/mathjax/input/tex/extensions/all-packages.js?v=c9f6a57a"></script>
+    <script src="../_static/mathjax/input/tex/extensions/unicode.js?v=e32cd835"></script>
+    <script src="../_static/mathjax/input/tex/extensions/amscd.js?v=dba1eb34"></script>
+    <script src="../_static/mathjax/input/tex/extensions/bussproofs.js?v=d566b2bd"></script>
+    <script src="../_static/mathjax/input/tex/extensions/setoptions.js?v=ec447207"></script>
+    <script src="../_static/mathjax/input/tex/extensions/mhchem.js?v=41650ffb"></script>
+    <script src="../_static/mathjax/input/tex/extensions/require.js?v=9fb67e91"></script>
+    <script src="../_static/mathjax/input/tex/extensions/html.js?v=64a89671"></script>
+    <script src="../_static/mathjax/input/tex/extensions/cancel.js?v=b37feaa7"></script>
+    <link rel="canonical" href="https://muun-muun.github.io/bayesian-neural-networks/ch3/mcmc.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="3.2.1 Metropolis-Hastings" href="metropolis-hastings.html" />
+    <link rel="prev" title="3.1.3 Importance Sampling" href="importance-sampling.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">The Basic: Bayesian Neural Networks</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    The Basic: Bayesian Neural Networks
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/index.html">1. Bayesian Statistics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/bayes-rule.html">1.1 Bayes’ Rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/bayesian-inference.html">1.2 Bayesian Inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/conjugate-priors.html">1.3 Conjugate Priors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/choosing-a-prior.html">1.4 Choosing a Prior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/model-selection.html">1.5 Bayesian Model Selection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/why-approximate.html">1.6 Why We Need Approximations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch2/index.html">2. Markov Chains</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/markov-property.html">2.1 The Markov Property</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/markov-chain.html">2.2 Markov Chains</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/transition-matrix.html">2.3 The Transition Kernel and Transition Matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/stationary-distribution.html">2.4 The Stationary Distribution</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">3. Sampling-Based Inference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="monte-carlo.html">3.1 Monte Carlo</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="simple-distributions.html">3.1.1 Sampling from Simple Distributions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rejection-sampling.html">3.1.2 Rejection Sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="importance-sampling.html">3.1.3 Importance Sampling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="current reference internal" href="#">3.2 Markov Chain Monte Carlo</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="metropolis-hastings.html">3.2.1 Metropolis-Hastings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gibbs-sampling.html">3.2.2 Gibbs Sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hamiltonian-monte-carlo.html">3.2.3 Hamiltonian Monte Carlo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="convergence.html">3.2.4 MCMC Convergence</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="sequential-monte-carlo.html">3.3 Sequential Monte Carlo</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="particle-filter.html">3.3.1 The Particle Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="resampling.html">3.3.2 Resampling Methods</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>3.2 Markov Chain Monte Carlo</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-plain-monte-carlo-breaks-down">Where plain Monte Carlo breaks down</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-does-mcmc-do-differently">What does MCMC do differently?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#burn-in-and-correlated-samples">Burn-in and correlated samples</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-methods-in-this-section">The methods in this section</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="markov-chain-monte-carlo">
+<h1>3.2 Markov Chain Monte Carlo<a class="headerlink" href="#markov-chain-monte-carlo" title="Link to this heading">#</a></h1>
+<p><strong>Markov chain Monte Carlo (MCMC)</strong> builds a Markov chain whose stationary distribution is the distribution you want, then follows the chain and uses the places it visits as samples. It works even for high-dimensional distributions where independent samples are out of reach, and that’s made it one of the most widely used sampling methods in Bayesian statistics and machine learning.</p>
+<section id="where-plain-monte-carlo-breaks-down">
+<h2>Where plain Monte Carlo breaks down<a class="headerlink" href="#where-plain-monte-carlo-breaks-down" title="Link to this heading">#</a></h2>
+<p>The rejection and importance sampling of <a class="reference internal" href="monte-carlo.html"><span class="std std-doc">Section 3.1</span></a> both draw independent samples from an easy proposal, then throw some away or weight them to match the target. That’s fine in low dimensions. But <strong>if the target is packed into a tiny part of the space, most of the proposals are useless.</strong></p>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../_images/fig3_2a_mc_vs_mcmc.png"><img alt="Left, independent draws over a square box, where only 5 percent land in a thin diagonal target. Right, an MCMC path that starts at one end of the target and moves along it in small steps" src="../_images/fig3_2a_mc_vs_mcmc.png" style="width: 100%;" />
+</a>
+</figure>
+<p>On the left is rejection sampling with points drawn evenly from the whole box. The target is long and thin, so out of 400 proposals, only 5% are kept.</p>
+<p><strong>It gets much worse as the dimension goes up.</strong> Try to sample from a standard Gaussian <span class="math notranslate nohighlight">\(\mathcal{N}(\mathbf{0}, \mathbf{I})\)</span> by rejection, using a proposal <span class="math notranslate nohighlight">\(\mathcal{N}(\mathbf{0}, 1.1^2\mathbf{I})\)</span> that’s only 1.1 times as wide. The acceptance probability is <span class="math notranslate nohighlight">\(1.1^{-D}\)</span>. Even though the proposal is nearly identical to the target, that’s about <span class="math notranslate nohighlight">\(7 \times 10^{-5}\)</span> for <span class="math notranslate nohighlight">\(D = 100\)</span> and about <span class="math notranslate nohighlight">\(4 \times 10^{-42}\)</span> for <span class="math notranslate nohighlight">\(D = 1000\)</span>. You’d effectively never get a sample.</p>
+</section>
+<section id="what-does-mcmc-do-differently">
+<h2>What does MCMC do differently?<a class="headerlink" href="#what-does-mcmc-do-differently" title="Link to this heading">#</a></h2>
+<p>Look at the right side of the figure. <strong>MCMC doesn’t draw each sample from scratch. It moves a little from the last one to get the next one.</strong> Once it’s in a region of high probability, it stays around there, so it doesn’t waste its proposals.</p>
+<p>The rule for moving can’t be just anything. The key is what we learned about the <a class="reference internal" href="../ch2/stationary-distribution.html"><span class="std std-doc">stationary distribution</span></a>. <strong>If we design the transition rule so that the stationary distribution is our target <span class="math notranslate nohighlight">\(p^*(\mathbf{x})\)</span>, then over a long run, the time the chain spends in each state is proportional to <span class="math notranslate nohighlight">\(p^*(\mathbf{x})\)</span>.</strong> So we can use the states it passes through, <span class="math notranslate nohighlight">\(\mathbf{x}^{1}, \mathbf{x}^{2}, \dots, \mathbf{x}^{S}\)</span>, as samples from the target, and approximate expectations with an average.</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbb{E}_{p^*}\left[f(\mathbf{x})\right] \approx \frac{1}{S}\sum_{s=1}^{S} f(\mathbf{x}^{s})
+\]</div>
+<p>What’s the easiest way to build a rule <span class="math notranslate nohighlight">\(T\)</span> with the right stationary distribution? Make it satisfy detailed balance, <span class="math notranslate nohighlight">\(p^*(\mathbf{x})\,T(\mathbf{x}' \mid \mathbf{x}) = p^*(\mathbf{x}')\,T(\mathbf{x} \mid \mathbf{x}')\)</span>. That’s exactly how the Metropolis-Hastings algorithm in the next section works.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In Bayesian inference, the target is usually a posterior, <span class="math notranslate nohighlight">\(p(\boldsymbol{\theta} \mid \mathcal{D}) \propto p(\mathcal{D} \mid \boldsymbol{\theta})\,p(\boldsymbol{\theta})\)</span>. MCMC doesn’t need the normalizing constant, so being able to compute the likelihood times the prior is enough.</p>
+</div>
+</section>
+<section id="burn-in-and-correlated-samples">
+<h2>Burn-in and correlated samples<a class="headerlink" href="#burn-in-and-correlated-samples" title="Link to this heading">#</a></h2>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../_images/fig3_2b_burn_in.png"><img alt="A chain that starts at x = 90 and takes about 100 steps to reach the target region, marked as burn-in. On the right, a histogram of the remaining samples matches the two-peak target" src="../_images/fig3_2b_burn_in.png" style="width: 100%;" />
+</a>
+</figure>
+<p>This chain starts at <span class="math notranslate nohighlight">\(x = 90\)</span>. For the first hundred steps or so, it passes through values the target almost never produces. Samples from before the chain gets close to its stationary distribution don’t represent the target, so we throw them away. That stretch is called the <strong>burn-in</strong>, and the time it takes to get close to the stationary distribution is called the <strong>mixing time</strong>. After the burn-in, the histogram on the right matches the target well.</p>
+<p>There’s one more thing to watch for: MCMC samples aren’t independent. Each one comes from near the one before, so neighbors look alike, and 1,000 of these samples don’t tell you as much as 1,000 independent ones would. How many independent samples are they worth? That’s called the effective sample size, and we’ll compute it in <a class="reference internal" href="convergence.html"><span class="std std-doc">Section 3.2.4</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>MCMC came out of Los Alamos, from physicists who had worked on the atomic bomb. It was first published in 1953, in a chemistry journal. Statisticians didn’t pick it up widely until around 1990.</p>
+</div>
+</section>
+<section id="the-methods-in-this-section">
+<h2>The methods in this section<a class="headerlink" href="#the-methods-in-this-section" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Method</p></th>
+<th class="head"><p>Idea</p></th>
+<th class="head"><p>What it needs</p></th>
+<th class="head"><p>Strength</p></th>
+<th class="head"><p>Weakness</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="metropolis-hastings.html"><span class="std std-doc">Metropolis-Hastings</span></a></p></td>
+<td><p>Propose a move, then accept it with some probability</p></td>
+<td><p>The unnormalized <span class="math notranslate nohighlight">\(\tilde p(\mathbf{x})\)</span> and a proposal</p></td>
+<td><p>The most general, and easy to code</p></td>
+<td><p>Sensitive to the step size, and slow in high dimensions</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="gibbs-sampling.html"><span class="std std-doc">Gibbs sampling</span></a></p></td>
+<td><p>Draw one variable at a time from its conditional</p></td>
+<td><p>The conditionals <span class="math notranslate nohighlight">\(p(x_i \mid \mathbf{x}_{-i})\)</span></p></td>
+<td><p>Never rejects, and nothing to tune</p></td>
+<td><p>Slow when the variables are strongly correlated</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="hamiltonian-monte-carlo.html"><span class="std std-doc">Hamiltonian Monte Carlo</span></a></p></td>
+<td><p>Use the gradient to propose moves that go far</p></td>
+<td><p><span class="math notranslate nohighlight">\(\nabla \log \tilde p(\mathbf{x})\)</span></p></td>
+<td><p>Travels far and efficiently, even in high dimensions</p></td>
+<td><p>You have to tune the step size and the number of steps</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference internal" href="convergence.html"><span class="std std-doc">Section 3.2.4</span></a> isn’t about another sampler. It’s about how to tell whether you can trust the samples you got.</p>
+<p>We’ll start with the most basic of them all, Metropolis-Hastings.</p>
+</section>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch3"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="importance-sampling.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">3.1.3 Importance Sampling</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="metropolis-hastings.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">3.2.1 Metropolis-Hastings</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-plain-monte-carlo-breaks-down">Where plain Monte Carlo breaks down</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-does-mcmc-do-differently">What does MCMC do differently?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#burn-in-and-correlated-samples">Burn-in and correlated samples</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-methods-in-this-section">The methods in this section</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Yunjung Kim
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

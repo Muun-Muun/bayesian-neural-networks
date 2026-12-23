@@ -1,0 +1,662 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3.2.4 MCMC Convergence &#8212; The Basic: Bayesian Neural Networks</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=3261a3f2" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch3/convergence';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/mathjax/tex-mml-chtml.js?v=cadf963e"></script>
+    <script src="../_static/mathjax/input/tex/extensions/colortbl.js?v=ba050ea3"></script>
+    <script src="../_static/mathjax/input/tex/extensions/noundefined.js?v=65a8a885"></script>
+    <script src="../_static/mathjax/input/tex/extensions/mathtools.js?v=bddee611"></script>
+    <script src="../_static/mathjax/input/tex/extensions/textcomp.js?v=348920d7"></script>
+    <script src="../_static/mathjax/input/tex/extensions/noerrors.js?v=b1a2bfd9"></script>
+    <script src="../_static/mathjax/input/tex/extensions/textmacros.js?v=3b41de77"></script>
+    <script src="../_static/mathjax/input/tex/extensions/upgreek.js?v=dff73ccc"></script>
+    <script src="../_static/mathjax/input/tex/extensions/newcommand.js?v=5bfe4435"></script>
+    <script src="../_static/mathjax/input/tex/extensions/extpfeil.js?v=fa6ebf59"></script>
+    <script src="../_static/mathjax/input/tex/extensions/configmacros.js?v=4d4ebb2a"></script>
+    <script src="../_static/mathjax/input/tex/extensions/tagformat.js?v=86c0eae3"></script>
+    <script src="../_static/mathjax/input/tex/extensions/colorv2.js?v=2f91c6d6"></script>
+    <script src="../_static/mathjax/input/tex/extensions/autoload.js?v=85545ff9"></script>
+    <script src="../_static/mathjax/input/tex/extensions/braket.js?v=e223ba36"></script>
+    <script src="../_static/mathjax/input/tex/extensions/centernot.js?v=8b397357"></script>
+    <script src="../_static/mathjax/input/tex/extensions/bbox.js?v=e139fad4"></script>
+    <script src="../_static/mathjax/input/tex/extensions/ams.js?v=e072772d"></script>
+    <script src="../_static/mathjax/input/tex/extensions/enclose.js?v=174a690e"></script>
+    <script src="../_static/mathjax/input/tex/extensions/action.js?v=696f1726"></script>
+    <script src="../_static/mathjax/input/tex/extensions/empheq.js?v=a3057101"></script>
+    <script src="../_static/mathjax/input/tex/extensions/gensymb.js?v=dbc924b9"></script>
+    <script src="../_static/mathjax/input/tex/extensions/cases.js?v=7994adbb"></script>
+    <script src="../_static/mathjax/input/tex/extensions/verb.js?v=7b03c849"></script>
+    <script src="../_static/mathjax/input/tex/extensions/color.js?v=e9a3d36a"></script>
+    <script src="../_static/mathjax/input/tex/extensions/physics.js?v=ba06b423"></script>
+    <script src="../_static/mathjax/input/tex/extensions/boldsymbol.js?v=0b4e2edd"></script>
+    <script src="../_static/mathjax/input/tex/extensions/all-packages.js?v=c9f6a57a"></script>
+    <script src="../_static/mathjax/input/tex/extensions/unicode.js?v=e32cd835"></script>
+    <script src="../_static/mathjax/input/tex/extensions/amscd.js?v=dba1eb34"></script>
+    <script src="../_static/mathjax/input/tex/extensions/bussproofs.js?v=d566b2bd"></script>
+    <script src="../_static/mathjax/input/tex/extensions/setoptions.js?v=ec447207"></script>
+    <script src="../_static/mathjax/input/tex/extensions/mhchem.js?v=41650ffb"></script>
+    <script src="../_static/mathjax/input/tex/extensions/require.js?v=9fb67e91"></script>
+    <script src="../_static/mathjax/input/tex/extensions/html.js?v=64a89671"></script>
+    <script src="../_static/mathjax/input/tex/extensions/cancel.js?v=b37feaa7"></script>
+    <link rel="canonical" href="https://muun-muun.github.io/bayesian-neural-networks/ch3/convergence.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="3.3 Sequential Monte Carlo" href="sequential-monte-carlo.html" />
+    <link rel="prev" title="3.2.3 Hamiltonian Monte Carlo" href="hamiltonian-monte-carlo.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">The Basic: Bayesian Neural Networks</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    The Basic: Bayesian Neural Networks
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/index.html">1. Bayesian Statistics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/bayes-rule.html">1.1 Bayes’ Rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/bayesian-inference.html">1.2 Bayesian Inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/conjugate-priors.html">1.3 Conjugate Priors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/choosing-a-prior.html">1.4 Choosing a Prior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/model-selection.html">1.5 Bayesian Model Selection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/why-approximate.html">1.6 Why We Need Approximations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch2/index.html">2. Markov Chains</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/markov-property.html">2.1 The Markov Property</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/markov-chain.html">2.2 Markov Chains</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/transition-matrix.html">2.3 The Transition Kernel and Transition Matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/stationary-distribution.html">2.4 The Stationary Distribution</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">3. Sampling-Based Inference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="monte-carlo.html">3.1 Monte Carlo</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="simple-distributions.html">3.1.1 Sampling from Simple Distributions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rejection-sampling.html">3.1.2 Rejection Sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="importance-sampling.html">3.1.3 Importance Sampling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="mcmc.html">3.2 Markov Chain Monte Carlo</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="metropolis-hastings.html">3.2.1 Metropolis-Hastings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gibbs-sampling.html">3.2.2 Gibbs Sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hamiltonian-monte-carlo.html">3.2.3 Hamiltonian Monte Carlo</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">3.2.4 MCMC Convergence</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="sequential-monte-carlo.html">3.3 Sequential Monte Carlo</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="particle-filter.html">3.3.1 The Particle Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="resampling.html">3.3.2 Resampling Methods</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>3.2.4 MCMC Convergence</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-long-until-the-chain-reaches-the-target">How long until the chain reaches the target?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trace-plots-what-should-you-look-for">Trace plots: what should you look for?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#r-hat-the-trace-plot-as-a-number">R-hat: the trace plot as a number</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#effective-sample-size-how-many-samples-do-you-really-have">Effective sample size: how many samples do you really have?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-if-it-converges-slowly">What if it converges slowly?</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="mcmc-convergence">
+<h1>3.2.4 MCMC Convergence<a class="headerlink" href="#mcmc-convergence" title="Link to this heading">#</a></h1>
+<p><strong>Convergence diagnostics</strong> check two things: whether your MCMC samples really look like they came from the target, and whether you have enough of them. MCMC promises that you’ll get to the target distribution if you run it long enough. It doesn’t tell you whether you’re there yet.</p>
+<p>Suppose you visit a city for the first time and want to know how expensive it is. If you only walk around your hotel, you might decide the whole city is expensive, when really it’s just that neighborhood. Now suppose several people start out in different neighborhoods, look around on their own, and then compare notes. If they all agree, you can believe the answer. Checking MCMC works the same way.</p>
+<section id="how-long-until-the-chain-reaches-the-target">
+<h2>How long until the chain reaches the target?<a class="headerlink" href="#how-long-until-the-chain-reaches-the-target" title="Link to this heading">#</a></h2>
+<p>The number of steps a chain needs to forget where it started and get close to its <a class="reference internal" href="../ch2/stationary-distribution.html"><span class="std std-doc">stationary distribution</span></a> is called the <strong>mixing time</strong>. In theory, it depends on how close the second-largest eigenvalue of the transition matrix is to 1. In real problems, we can’t compute that.</p>
+<p><strong>The usual cause of slow mixing is that the high-probability regions are connected only by narrow, low-probability passages.</strong> Distributions with several peaks are like this. A chain can stay stuck on one peak for a long time and look perfectly converged. So instead of relying on theory, we look at the samples themselves.</p>
+</section>
+<section id="trace-plots-what-should-you-look-for">
+<h2>Trace plots: what should you look for?<a class="headerlink" href="#trace-plots-what-should-you-look-for" title="Link to this heading">#</a></h2>
+<p>The first thing to do is make a <strong>trace plot</strong>, with the value of each sample drawn in order. <strong>Start several chains from widely spread points and plot them together. They should all move over the same range and overlap until you can’t tell them apart.</strong> A single chain can’t tell you about the places it never visited.</p>
+<p>Here’s the two-peak distribution from <a class="reference internal" href="metropolis-hastings.html"><span class="std std-doc">Section 3.2.1</span></a>, with chains started at <span class="math notranslate nohighlight">\(-60\)</span>, <span class="math notranslate nohighlight">\(-20\)</span>, <span class="math notranslate nohighlight">\(20\)</span>, and <span class="math notranslate nohighlight">\(60\)</span>, for two different step sizes <span class="math notranslate nohighlight">\(\tau\)</span>.</p>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../_images/fig3_2_4a_trace_plots.png"><img alt="Left, with step size 1, four chains drift slowly in different places and disagree. Right, with step size 30, the four chains overlap completely" src="../_images/fig3_2_4a_trace_plots.png" style="width: 100%;" />
+</a>
+</figure>
+<p>With <span class="math notranslate nohighlight">\(\tau = 1\)</span>, each chain drifts slowly around a different place. With <span class="math notranslate nohighlight">\(\tau = 30\)</span>, all four sweep quickly over the same range, and you can’t tell which is which.</p>
+</section>
+<section id="r-hat-the-trace-plot-as-a-number">
+<h2>R-hat: the trace plot as a number<a class="headerlink" href="#r-hat-the-trace-plot-as-a-number" title="Link to this heading">#</a></h2>
+<p><strong><span class="math notranslate nohighlight">\(\hat R\)</span></strong> (say “R-hat”), also called the potential scale reduction factor, puts a number on it. With <span class="math notranslate nohighlight">\(M\)</span> chains of length <span class="math notranslate nohighlight">\(N\)</span>, compute the variance within the chains, <span class="math notranslate nohighlight">\(W\)</span>, and the variance between the chain means, <span class="math notranslate nohighlight">\(B\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[
+W = \frac{1}{M}\sum_{m=1}^{M} s_m^2, \qquad B = \frac{N}{M - 1}\sum_{m=1}^{M} (\bar\theta_m - \bar\theta)^2, \qquad \hat R = \sqrt{\frac{\frac{N-1}{N}W + \frac{1}{N}B}{W}}
+\]</div>
+<p><strong>If all the chains are exploring the same distribution, their means agree and <span class="math notranslate nohighlight">\(\hat R\)</span> is close to 1. If each chain is stuck somewhere different, the variance between them is large and <span class="math notranslate nohighlight">\(\hat R\)</span> goes well above 1.</strong> The usual rule of thumb is to accept anything below 1.01.</p>
+</section>
+<section id="effective-sample-size-how-many-samples-do-you-really-have">
+<h2>Effective sample size: how many samples do you really have?<a class="headerlink" href="#effective-sample-size-how-many-samples-do-you-really-have" title="Link to this heading">#</a></h2>
+<p>Each MCMC sample looks like the ones around it, so <span class="math notranslate nohighlight">\(N\)</span> of them carry less information than <span class="math notranslate nohighlight">\(N\)</span> independent ones. Let the <strong>autocorrelation</strong> <span class="math notranslate nohighlight">\(\rho_t\)</span> be the correlation between samples <span class="math notranslate nohighlight">\(t\)</span> steps apart. Then the <strong>effective sample size (ESS)</strong> is</p>
+<div class="math notranslate nohighlight">
+\[
+N_{\text{eff}} = \frac{N}{1 + 2\sum_{t=1}^{\infty}\rho_t}
+\]</div>
+<p><strong>It means that the average of your <span class="math notranslate nohighlight">\(N\)</span> correlated samples is as accurate as an average of <span class="math notranslate nohighlight">\(N_{\text{eff}}\)</span> independent ones.</strong> This is the number to use in place of <span class="math notranslate nohighlight">\(N\)</span> in the standard error <span class="math notranslate nohighlight">\(\sigma/\sqrt{N}\)</span> from <a class="reference internal" href="monte-carlo.html"><span class="std std-doc">Section 3.1</span></a>. The faster the autocorrelation falls to 0, the larger the ESS.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In <a class="reference internal" href="importance-sampling.html"><span class="std std-doc">importance sampling</span></a> and the <a class="reference internal" href="particle-filter.html"><span class="std std-doc">particle filter</span></a>, the ESS measures how even the weights are. It has the same name but a different definition.</p>
+</div>
+<p>Let’s turn both diagnostics into functions and try them on the experiment above. We’ll throw away the first half of each chain as burn-in.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">log_target</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">mu</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">20.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">),</span> <span class="n">w</span><span class="o">=</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">),</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">10.0</span><span class="p">):</span>
+    <span class="n">comps</span> <span class="o">=</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">wk</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">((</span><span class="n">x</span> <span class="o">-</span> <span class="n">m</span><span class="p">)</span> <span class="o">/</span> <span class="n">sigma</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">wk</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">mu</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">logaddexp</span><span class="p">(</span><span class="o">*</span><span class="n">comps</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">random_walk_metropolis</span><span class="p">(</span><span class="n">log_p</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">tau</span><span class="p">,</span> <span class="n">n_steps</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">samples</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">n_steps</span><span class="p">)</span>
+    <span class="n">x</span><span class="p">,</span> <span class="n">lp</span> <span class="o">=</span> <span class="n">x0</span><span class="p">,</span> <span class="n">log_p</span><span class="p">(</span><span class="n">x0</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_steps</span><span class="p">):</span>
+        <span class="n">x_new</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="n">tau</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">()</span>
+        <span class="n">lp_new</span> <span class="o">=</span> <span class="n">log_p</span><span class="p">(</span><span class="n">x_new</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">())</span> <span class="o">&lt;=</span> <span class="n">lp_new</span> <span class="o">-</span> <span class="n">lp</span><span class="p">:</span>
+            <span class="n">x</span><span class="p">,</span> <span class="n">lp</span> <span class="o">=</span> <span class="n">x_new</span><span class="p">,</span> <span class="n">lp_new</span>
+        <span class="n">samples</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="n">x</span>
+    <span class="k">return</span> <span class="n">samples</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">r_hat</span><span class="p">(</span><span class="n">chains</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""chains: (number of chains M, length N). Compares the variance between chains with the variance within them."""</span>
+    <span class="n">M</span><span class="p">,</span> <span class="n">N</span> <span class="o">=</span> <span class="n">chains</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">W</span> <span class="o">=</span> <span class="n">chains</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>                 <span class="c1"># within-chain variance</span>
+    <span class="n">B</span> <span class="o">=</span> <span class="n">N</span> <span class="o">*</span> <span class="n">chains</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>               <span class="c1"># between-chain variance</span>
+    <span class="n">var_plus</span> <span class="o">=</span> <span class="p">(</span><span class="n">N</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">N</span> <span class="o">*</span> <span class="n">W</span> <span class="o">+</span> <span class="n">B</span> <span class="o">/</span> <span class="n">N</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">var_plus</span> <span class="o">/</span> <span class="n">W</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">effective_sample_size</span><span class="p">(</span><span class="n">chains</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Effective sample size from the autocorrelation averaged over several chains."""</span>
+    <span class="n">M</span><span class="p">,</span> <span class="n">N</span> <span class="o">=</span> <span class="n">chains</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">chains</span> <span class="o">-</span> <span class="n">chains</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">var</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">tau</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="k">for</span> <span class="n">lag</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">N</span> <span class="o">//</span> <span class="mi">2</span><span class="p">):</span>
+        <span class="n">rho</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">x</span><span class="p">[:,</span> <span class="p">:</span><span class="o">-</span><span class="n">lag</span><span class="p">]</span> <span class="o">*</span> <span class="n">x</span><span class="p">[:,</span> <span class="n">lag</span><span class="p">:])</span> <span class="o">/</span> <span class="n">var</span>
+        <span class="k">if</span> <span class="n">rho</span> <span class="o">&lt;=</span> <span class="mf">0.05</span><span class="p">:</span> <span class="k">break</span>
+        <span class="n">tau</span> <span class="o">+=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">rho</span>
+    <span class="k">return</span> <span class="n">M</span> <span class="o">*</span> <span class="n">N</span> <span class="o">/</span> <span class="n">tau</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">starts</span> <span class="o">=</span> <span class="p">[</span><span class="o">-</span><span class="mf">60.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">20.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">,</span> <span class="mf">60.0</span><span class="p">]</span>                       <span class="c1"># starting points, spread out on purpose</span>
+<span class="k">for</span> <span class="n">tau</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">8.0</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">]:</span>
+    <span class="n">chains</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">random_walk_metropolis</span><span class="p">(</span><span class="n">log_target</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">tau</span><span class="p">,</span> <span class="mi">4000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">x0</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">starts</span><span class="p">)])</span>
+    <span class="n">chains</span> <span class="o">=</span> <span class="n">chains</span><span class="p">[:,</span> <span class="mi">2000</span><span class="p">:]</span>                             <span class="c1"># drop the first half as burn-in</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"tau=</span><span class="si">{</span><span class="n">tau</span><span class="si">:</span><span class="s2">&gt;4</span><span class="si">}</span><span class="s2">: chain means=</span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">chains</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="si">}</span><span class="s2">, R-hat=</span><span class="si">{</span><span class="n">r_hat</span><span class="p">(</span><span class="n">chains</span><span class="p">)</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, "</span>
+          <span class="sa">f</span><span class="s2">"ESS=</span><span class="si">{</span><span class="n">effective_sample_size</span><span class="p">(</span><span class="n">chains</span><span class="p">)</span><span class="si">:</span><span class="s2">6.1f</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">chains</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>tau= 1.0: chain means=[ 26.1 -13.4  27.9  16.8], R-hat=1.932, ESS=  21.5 of 8000
+tau= 8.0: chain means=[ 9.   2.9 13.6  3. ], R-hat=1.030, ESS= 168.6 of 8000
+tau=30.0: chain means=[ 8.9  6.9 11.2  7.1], R-hat=1.004, ESS=1203.2 of 8000
+</pre></div>
+</div>
+</div>
+</div>
+<p>With <span class="math notranslate nohighlight">\(\tau = 1\)</span>, <span class="math notranslate nohighlight">\(\hat R\)</span> is 1.93, a clear fail, and 8,000 samples are worth only about 22. With <span class="math notranslate nohighlight">\(\tau = 8\)</span>, the chain means range from 3 to 14, and <span class="math notranslate nohighlight">\(\hat R = 1.03\)</span> just misses the cutoff. The best is <span class="math notranslate nohighlight">\(\tau = 30\)</span>, with <span class="math notranslate nohighlight">\(\hat R = 1.004\)</span> and an ESS of 1,203. In Section 3.2.1, we looked at a single chain of 1,000 steps and decided that <span class="math notranslate nohighlight">\(\tau = 8\)</span> was about right. Run several chains and check them properly, and it turns out that bigger steps are better.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>An <span class="math notranslate nohighlight">\(\hat R\)</span> close to 1 is necessary, but it’s not proof. If every chain is stuck on the same peak, <span class="math notranslate nohighlight">\(\hat R\)</span> will be 1. That’s why you spread out the starting points.</p>
+</div>
+</section>
+<section id="what-if-it-converges-slowly">
+<h2>What if it converges slowly?<a class="headerlink" href="#what-if-it-converges-slowly" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Remedy</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Drop the burn-in</p></td>
+<td><p>Throw away the early part that still depends on the starting point. Keep the samples from after the chains have merged in the trace plot</p></td>
+</tr>
+<tr class="row-odd"><td><p>Run several chains</p></td>
+<td><p>A few medium-length chains are easier to check than one long one, and you can run them in parallel</p></td>
+</tr>
+<tr class="row-even"><td><p>Thinning</p></td>
+<td><p>Save only one sample every few steps. It adds no information, but it saves storage</p></td>
+</tr>
+<tr class="row-odd"><td><p>Reparameterize</p></td>
+<td><p>Change the variables so the distribution has a shape that’s easier to sample</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Reparameterization</strong> matters most in hierarchical models. When a hyperparameter <span class="math notranslate nohighlight">\(\sigma\)</span> gets small, the range of the lower-level variables <span class="math notranslate nohighlight">\(\theta_j \sim \mathcal{N}(\mu, \sigma^2)\)</span> shrinks sharply, and the distribution takes on the shape of a funnel (known as Neal’s funnel). No single step size can explore both the wide part and the narrow part. Write <span class="math notranslate nohighlight">\(\theta_j = \mu + \sigma\,\tilde\theta_j\)</span> with <span class="math notranslate nohighlight">\(\tilde\theta_j \sim \mathcal{N}(0, 1)\)</span> instead, and the variables you sample are independent under the prior, so the funnel goes away. This is called the <strong>non-centered parameterization</strong>.</p>
+<p>Everything so far has aimed at one fixed target. But what if new data keeps coming in and the target won’t stay still? For that, we turn to <a class="reference internal" href="sequential-monte-carlo.html"><span class="std std-doc">sequential Monte Carlo</span></a>.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch3"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="hamiltonian-monte-carlo.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">3.2.3 Hamiltonian Monte Carlo</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="sequential-monte-carlo.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">3.3 Sequential Monte Carlo</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-long-until-the-chain-reaches-the-target">How long until the chain reaches the target?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trace-plots-what-should-you-look-for">Trace plots: what should you look for?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#r-hat-the-trace-plot-as-a-number">R-hat: the trace plot as a number</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#effective-sample-size-how-many-samples-do-you-really-have">Effective sample size: how many samples do you really have?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-if-it-converges-slowly">What if it converges slowly?</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Yunjung Kim
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

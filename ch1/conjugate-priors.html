@@ -269,6 +269,27 @@
 <li class="toctree-l2"><a class="reference internal" href="../ch2/stationary-distribution.html">2.4 The Stationary Distribution</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch3/index.html">3. Sampling-Based Inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch3/monte-carlo.html">3.1 Monte Carlo</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/simple-distributions.html">3.1.1 Sampling from Simple Distributions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/rejection-sampling.html">3.1.2 Rejection Sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/importance-sampling.html">3.1.3 Importance Sampling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch3/mcmc.html">3.2 Markov Chain Monte Carlo</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/metropolis-hastings.html">3.2.1 Metropolis-Hastings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/gibbs-sampling.html">3.2.2 Gibbs Sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/hamiltonian-monte-carlo.html">3.2.3 Hamiltonian Monte Carlo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/convergence.html">3.2.4 MCMC Convergence</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch3/sequential-monte-carlo.html">3.3 Sequential Monte Carlo</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/particle-filter.html">3.3.1 The Particle Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/resampling.html">3.3.2 Resampling Methods</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
 </ul>
 
     </div>
@@ -528,7 +549,7 @@ posterior mean: [0.25  0.125 0.062 0.188 0.125 0.25 ]
 <section id="what-if-there-s-no-conjugate-prior">
 <h2>What if there’s no conjugate prior?<a class="headerlink" href="#what-if-there-s-no-conjugate-prior" title="Link to this heading">#</a></h2>
 <p><strong>Most models don’t have a conjugate prior, and then the posterior has no closed form.</strong> Logistic regression is already one of them. Its likelihood is a product of sigmoid functions, and multiplying that by a Gaussian prior doesn’t give any distribution with a name. Neural networks are far beyond that.</p>
-<p>There’s also a risk in choosing a conjugate prior only because the math is easy: it may not say what you actually believe. Mixing several conjugate priors gives you a bit more flexibility. For most models, though, we end up needing approximations such as sampling (Chapter 3) or variational inference (Chapter 5).</p>
+<p>There’s also a risk in choosing a conjugate prior only because the math is easy: it may not say what you actually believe. Mixing several conjugate priors gives you a bit more flexibility. For most models, though, we end up needing approximations such as sampling (<a class="reference internal" href="../ch3/index.html"><span class="std std-doc">Chapter 3</span></a>) or variational inference (Chapter 5).</p>
 <p>So how much does the choice of prior matter, and how should you make it? That’s the next section.</p>
 </section>
 </section>

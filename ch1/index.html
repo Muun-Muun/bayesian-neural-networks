@@ -265,6 +265,27 @@
 <li class="toctree-l2"><a class="reference internal" href="../ch2/stationary-distribution.html">2.4 The Stationary Distribution</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch3/index.html">3. Sampling-Based Inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch3/monte-carlo.html">3.1 Monte Carlo</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/simple-distributions.html">3.1.1 Sampling from Simple Distributions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/rejection-sampling.html">3.1.2 Rejection Sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/importance-sampling.html">3.1.3 Importance Sampling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch3/mcmc.html">3.2 Markov Chain Monte Carlo</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/metropolis-hastings.html">3.2.1 Metropolis-Hastings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/gibbs-sampling.html">3.2.2 Gibbs Sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/hamiltonian-monte-carlo.html">3.2.3 Hamiltonian Monte Carlo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/convergence.html">3.2.4 MCMC Convergence</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch3/sequential-monte-carlo.html">3.3 Sequential Monte Carlo</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/particle-filter.html">3.3.1 The Particle Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/resampling.html">3.3.2 Resampling Methods</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
 </ul>
 
     </div>
@@ -368,7 +389,7 @@
 <h1>1. Bayesian Statistics<a class="headerlink" href="#bayesian-statistics" title="Link to this heading">#</a></h1>
 <p>Bayesian statistics uses probability to describe what we don’t know, and updates that probability whenever new data comes in. You write down what you believe at the start as a prior. You measure how well the data fits each possibility with a likelihood. Multiply the two, rescale, and you get your updated belief, the posterior.</p>
 <p>When an ordinary neural network finishes training, each weight is left with a single number. Nothing tells you how reliable that number is, or how different it might have been with slightly different data. A Bayesian neural network keeps a whole posterior over the weights and uses all of it to make predictions. In a way, this entire book answers one question: how do we find the posterior of a network’s weights, and what do we do with it once we have it? This chapter gives us the vocabulary.</p>
-<p>The posterior is easy to write down and usually hard to compute. The <a class="reference internal" href="../ch2/index.html"><span class="std std-doc">Markov chains</span></a> of Chapter 2 and the sampling methods of Chapter 3 are both tools for getting around that.</p>
+<p>The posterior is easy to write down and usually hard to compute. The <a class="reference internal" href="../ch2/index.html"><span class="std std-doc">Markov chains</span></a> of Chapter 2 and the sampling methods of <a class="reference internal" href="../ch3/index.html"><span class="std std-doc">Chapter 3</span></a> are both tools for getting around that.</p>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="bayes-rule.html">1.1 Bayes’ Rule</a></li>

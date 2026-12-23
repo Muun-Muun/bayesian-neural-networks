@@ -1,0 +1,741 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3.1.3 Importance Sampling &#8212; The Basic: Bayesian Neural Networks</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=3261a3f2" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch3/importance-sampling';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/mathjax/tex-mml-chtml.js?v=cadf963e"></script>
+    <script src="../_static/mathjax/input/tex/extensions/colortbl.js?v=ba050ea3"></script>
+    <script src="../_static/mathjax/input/tex/extensions/noundefined.js?v=65a8a885"></script>
+    <script src="../_static/mathjax/input/tex/extensions/mathtools.js?v=bddee611"></script>
+    <script src="../_static/mathjax/input/tex/extensions/textcomp.js?v=348920d7"></script>
+    <script src="../_static/mathjax/input/tex/extensions/noerrors.js?v=b1a2bfd9"></script>
+    <script src="../_static/mathjax/input/tex/extensions/textmacros.js?v=3b41de77"></script>
+    <script src="../_static/mathjax/input/tex/extensions/upgreek.js?v=dff73ccc"></script>
+    <script src="../_static/mathjax/input/tex/extensions/newcommand.js?v=5bfe4435"></script>
+    <script src="../_static/mathjax/input/tex/extensions/extpfeil.js?v=fa6ebf59"></script>
+    <script src="../_static/mathjax/input/tex/extensions/configmacros.js?v=4d4ebb2a"></script>
+    <script src="../_static/mathjax/input/tex/extensions/tagformat.js?v=86c0eae3"></script>
+    <script src="../_static/mathjax/input/tex/extensions/colorv2.js?v=2f91c6d6"></script>
+    <script src="../_static/mathjax/input/tex/extensions/autoload.js?v=85545ff9"></script>
+    <script src="../_static/mathjax/input/tex/extensions/braket.js?v=e223ba36"></script>
+    <script src="../_static/mathjax/input/tex/extensions/centernot.js?v=8b397357"></script>
+    <script src="../_static/mathjax/input/tex/extensions/bbox.js?v=e139fad4"></script>
+    <script src="../_static/mathjax/input/tex/extensions/ams.js?v=e072772d"></script>
+    <script src="../_static/mathjax/input/tex/extensions/enclose.js?v=174a690e"></script>
+    <script src="../_static/mathjax/input/tex/extensions/action.js?v=696f1726"></script>
+    <script src="../_static/mathjax/input/tex/extensions/empheq.js?v=a3057101"></script>
+    <script src="../_static/mathjax/input/tex/extensions/gensymb.js?v=dbc924b9"></script>
+    <script src="../_static/mathjax/input/tex/extensions/cases.js?v=7994adbb"></script>
+    <script src="../_static/mathjax/input/tex/extensions/verb.js?v=7b03c849"></script>
+    <script src="../_static/mathjax/input/tex/extensions/color.js?v=e9a3d36a"></script>
+    <script src="../_static/mathjax/input/tex/extensions/physics.js?v=ba06b423"></script>
+    <script src="../_static/mathjax/input/tex/extensions/boldsymbol.js?v=0b4e2edd"></script>
+    <script src="../_static/mathjax/input/tex/extensions/all-packages.js?v=c9f6a57a"></script>
+    <script src="../_static/mathjax/input/tex/extensions/unicode.js?v=e32cd835"></script>
+    <script src="../_static/mathjax/input/tex/extensions/amscd.js?v=dba1eb34"></script>
+    <script src="../_static/mathjax/input/tex/extensions/bussproofs.js?v=d566b2bd"></script>
+    <script src="../_static/mathjax/input/tex/extensions/setoptions.js?v=ec447207"></script>
+    <script src="../_static/mathjax/input/tex/extensions/mhchem.js?v=41650ffb"></script>
+    <script src="../_static/mathjax/input/tex/extensions/require.js?v=9fb67e91"></script>
+    <script src="../_static/mathjax/input/tex/extensions/html.js?v=64a89671"></script>
+    <script src="../_static/mathjax/input/tex/extensions/cancel.js?v=b37feaa7"></script>
+    <link rel="canonical" href="https://muun-muun.github.io/bayesian-neural-networks/ch3/importance-sampling.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="3.2 Markov Chain Monte Carlo" href="mcmc.html" />
+    <link rel="prev" title="3.1.2 Rejection Sampling" href="rejection-sampling.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">The Basic: Bayesian Neural Networks</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    The Basic: Bayesian Neural Networks
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/index.html">1. Bayesian Statistics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/bayes-rule.html">1.1 Bayes’ Rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/bayesian-inference.html">1.2 Bayesian Inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/conjugate-priors.html">1.3 Conjugate Priors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/choosing-a-prior.html">1.4 Choosing a Prior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/model-selection.html">1.5 Bayesian Model Selection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/why-approximate.html">1.6 Why We Need Approximations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch2/index.html">2. Markov Chains</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/markov-property.html">2.1 The Markov Property</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/markov-chain.html">2.2 Markov Chains</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/transition-matrix.html">2.3 The Transition Kernel and Transition Matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/stationary-distribution.html">2.4 The Stationary Distribution</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">3. Sampling-Based Inference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="monte-carlo.html">3.1 Monte Carlo</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="simple-distributions.html">3.1.1 Sampling from Simple Distributions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rejection-sampling.html">3.1.2 Rejection Sampling</a></li>
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">3.1.3 Importance Sampling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="mcmc.html">3.2 Markov Chain Monte Carlo</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="metropolis-hastings.html">3.2.1 Metropolis-Hastings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gibbs-sampling.html">3.2.2 Gibbs Sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hamiltonian-monte-carlo.html">3.2.3 Hamiltonian Monte Carlo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="convergence.html">3.2.4 MCMC Convergence</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="sequential-monte-carlo.html">3.3 Sequential Monte Carlo</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="particle-filter.html">3.3.1 The Particle Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="resampling.html">3.3.2 Resampling Methods</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>3.1.3 Importance Sampling</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-samples-from-the-wrong-distribution">Using samples from the wrong distribution</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-the-probability-of-a-rare-event">Example: the probability of a rare event</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-if-we-don-t-know-the-normalizing-constant">What if we don’t know the normalizing constant?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-do-we-choose-a-proposal">How do we choose a proposal?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#annealed-importance-sampling-when-a-good-proposal-is-hard-to-find">Annealed importance sampling: when a good proposal is hard to find</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="importance-sampling">
+<h1>3.1.3 Importance Sampling<a class="headerlink" href="#importance-sampling" title="Link to this heading">#</a></h1>
+<p><strong>Importance sampling</strong> draws samples from an easy distribution instead of the target, and uses weights to correct for the difference. Unlike <a class="reference internal" href="rejection-sampling.html"><span class="std std-doc">rejection sampling</span></a>, it never throws a sample away.</p>
+<p>Suppose you want to know the average commute time for a whole country, but you can only survey people in the capital. A plain average of their answers would be off. But you could weight each person by “how common people like this are in the whole country, divided by how common they are in the capital.” People of a type the capital has too many of count for less, and people of a type it has too few of count for more. The weighted average then estimates the national figure.</p>
+<section id="using-samples-from-the-wrong-distribution">
+<h2>Using samples from the wrong distribution<a class="headerlink" href="#using-samples-from-the-wrong-distribution" title="Link to this heading">#</a></h2>
+<p>We want the expectation of <span class="math notranslate nohighlight">\(\varphi(\mathbf{x})\)</span> under a <strong>target distribution</strong> <span class="math notranslate nohighlight">\(\pi(\mathbf{x})\)</span>. We can compute <span class="math notranslate nohighlight">\(\pi\)</span>, but we can’t sample from it. So we pick a <strong>proposal distribution</strong> <span class="math notranslate nohighlight">\(q(\mathbf{x})\)</span> that we <em>can</em> sample from. Multiply and divide by <span class="math notranslate nohighlight">\(q\)</span> inside the integral, and an expectation under <span class="math notranslate nohighlight">\(\pi\)</span> becomes an expectation under <span class="math notranslate nohighlight">\(q\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbb{E}_\pi[\varphi(\mathbf{x})] = \int \varphi(\mathbf{x})\,\pi(\mathbf{x})\,d\mathbf{x} = \int \varphi(\mathbf{x})\,\frac{\pi(\mathbf{x})}{q(\mathbf{x})}\,q(\mathbf{x})\,d\mathbf{x}
+\]</div>
+<p><strong>So draw samples <span class="math notranslate nohighlight">\(\mathbf{x}_n\)</span> from <span class="math notranslate nohighlight">\(q\)</span>, multiply each value by its importance weight <span class="math notranslate nohighlight">\(\tilde w_n = \pi(\mathbf{x}_n)/q(\mathbf{x}_n)\)</span>, and average.</strong></p>
+<div class="math notranslate nohighlight">
+\[
+\mathbb{E}_\pi[\varphi(\mathbf{x})] \approx \frac{1}{N}\sum_{n=1}^{N} \tilde w_n\,\varphi(\mathbf{x}_n), \qquad \tilde w_n = \frac{\pi(\mathbf{x}_n)}{q(\mathbf{x}_n)}, \qquad \mathbf{x}_n \sim q(\mathbf{x})
+\]</div>
+<p>This estimate is unbiased, with one condition: <span class="math notranslate nohighlight">\(q\)</span> can’t be zero anywhere <span class="math notranslate nohighlight">\(\pi\)</span> isn’t. If <span class="math notranslate nohighlight">\(q\)</span> never visits a region, no weight can make up for it.</p>
+<section id="example-the-probability-of-a-rare-event">
+<h3>Example: the probability of a rare event<a class="headerlink" href="#example-the-probability-of-a-rare-event" title="Link to this heading">#</a></h3>
+<p>Importance sampling can help even when you’re able to sample from the target. Take a standard Gaussian and ask for <span class="math notranslate nohighlight">\(P(X &gt; 4)\)</span>. The answer is about <span class="math notranslate nohighlight">\(3.2 \times 10^{-5}\)</span>, so if you sample from the target directly, only about one sample in 30,000 gets past 4. With <span class="math notranslate nohighlight">\(q = \mathcal{N}(4, 1)\)</span> as the proposal, half of them do.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">tail_prob_mc</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Estimate P(X &gt; 4), X ~ N(0, 1), by sampling from the target directly."""</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">4.0</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">f</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">f</span><span class="o">.</span><span class="n">std</span><span class="p">()</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">tail_prob_is</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Estimate the same probability with the proposal q = N(4, 1)."""</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mf">4.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">norm</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">/</span> <span class="n">stats</span><span class="o">.</span><span class="n">norm</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>    <span class="c1"># importance weights pi/q</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="n">w</span> <span class="o">*</span> <span class="p">(</span><span class="n">x</span> <span class="o">&gt;</span> <span class="mf">4.0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">f</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="n">f</span><span class="o">.</span><span class="n">std</span><span class="p">()</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"exact      : </span><span class="si">{</span><span class="n">stats</span><span class="o">.</span><span class="n">norm</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="mf">4.0</span><span class="p">)</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">estimator</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"plain MC"</span><span class="p">,</span> <span class="n">tail_prob_mc</span><span class="p">),</span> <span class="p">(</span><span class="s2">"importance"</span><span class="p">,</span> <span class="n">tail_prob_is</span><span class="p">)]:</span>
+    <span class="n">est</span><span class="p">,</span> <span class="n">se</span> <span class="o">=</span> <span class="n">estimator</span><span class="p">(</span><span class="mi">10_000</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">&lt;11</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">est</span><span class="si">:</span><span class="s2">.3e</span><span class="si">}</span><span class="s2"> +/- </span><span class="si">{</span><span class="n">se</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>exact      : 3.167e-05
+plain MC   : 0.000e+00 +/- 0.0e+00
+importance : 3.105e-05 +/- 6.7e-07
+</pre></div>
+</div>
+</div>
+</div>
+<p>With 10,000 direct samples, not one gets past 4, so the estimate is 0. With the same number of samples, importance sampling lands within 2% of the exact answer.</p>
+</section>
+</section>
+<section id="what-if-we-don-t-know-the-normalizing-constant">
+<h2>What if we don’t know the normalizing constant?<a class="headerlink" href="#what-if-we-don-t-know-the-normalizing-constant" title="Link to this heading">#</a></h2>
+<p>For the targets we really care about, such as a posterior <span class="math notranslate nohighlight">\(\pi(\mathbf{x}) = p(\mathbf{x} \mid \mathbf{y})\)</span>, we usually don’t. All we can compute is the unnormalized version <span class="math notranslate nohighlight">\(\tilde\gamma(\mathbf{x}) = Z\,\pi(\mathbf{x})\)</span>. For a posterior, that’s <span class="math notranslate nohighlight">\(\tilde\gamma(\mathbf{x}) = p(\mathbf{x}, \mathbf{y})\)</span>, with <span class="math notranslate nohighlight">\(Z = p(\mathbf{y})\)</span>.</p>
+<p><strong>The fix is to estimate <span class="math notranslate nohighlight">\(Z\)</span> from the same samples and divide by it.</strong> Write the expectation as a ratio of two integrals, and use importance sampling for both.</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbb{E}_\pi[\varphi(\mathbf{x})] = \frac{\int \varphi(\mathbf{x})\,\tilde\gamma(\mathbf{x})\,d\mathbf{x}}{\int \tilde\gamma(\mathbf{x})\,d\mathbf{x}} \approx \frac{\frac{1}{N}\sum_n \tilde w_n\,\varphi(\mathbf{x}_n)}{\frac{1}{N}\sum_n \tilde w_n}, \qquad \tilde w_n = \frac{\tilde\gamma(\mathbf{x}_n)}{q(\mathbf{x}_n)}
+\]</div>
+<p>It looks simpler with <strong>normalized weights</strong> <span class="math notranslate nohighlight">\(W_n\)</span>, which add up to 1. This is <strong>self-normalized importance sampling (SNIS)</strong>.</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbb{E}_\pi[\varphi(\mathbf{x})] \approx \sum_{n=1}^{N} W_n\,\varphi(\mathbf{x}_n), \qquad W_n = \frac{\tilde w_n}{\sum_{m} \tilde w_m}
+\]</div>
+<p>In effect, we’ve replaced the target with a set of weighted samples, <span class="math notranslate nohighlight">\(\pi(\mathbf{x}) \approx \sum_n W_n\,\delta(\mathbf{x} - \mathbf{x}_n)\)</span>. The <a class="reference internal" href="particle-filter.html"><span class="std std-doc">particle filter</span></a> uses exactly this representation. And we get an estimate of the normalizing constant for free.</p>
+<div class="math notranslate nohighlight">
+\[
+\hat Z = \frac{1}{N}\sum_{n=1}^{N} \tilde w_n
+\]</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Because it’s a ratio of two estimates, SNIS is slightly biased. The bias goes to zero as the number of samples grows.</p>
+</div>
+</section>
+<section id="how-do-we-choose-a-proposal">
+<h2>How do we choose a proposal?<a class="headerlink" href="#how-do-we-choose-a-proposal" title="Link to this heading">#</a></h2>
+<p><strong>A good proposal covers everywhere the target has high probability, without spreading itself too thin.</strong> To see what goes wrong otherwise, let’s take a target with two peaks, at <span class="math notranslate nohighlight">\(-20\)</span> and <span class="math notranslate nohighlight">\(20\)</span>, and multiply it by 3 to get <span class="math notranslate nohighlight">\(\tilde\gamma\)</span>. The correct answers are a mean of 8 and <span class="math notranslate nohighlight">\(Z = 3\)</span>. The proposal will be <span class="math notranslate nohighlight">\(\mathcal{N}(0, s^2)\)</span>, and we’ll vary its width <span class="math notranslate nohighlight">\(s\)</span>.</p>
+<p>To measure how even the weights are, we use the <strong>effective sample size (ESS)</strong>, <span class="math notranslate nohighlight">\(1/\sum_n W_n^2\)</span>. If all the weights are equal, it’s <span class="math notranslate nohighlight">\(N\)</span>. If one sample has all the weight, it’s 1.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">gamma_tilde</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Unnormalized target: a two-peak mixture multiplied by 3 (Z = 3, mean 8)"""</span>
+    <span class="k">return</span> <span class="mf">3.0</span> <span class="o">*</span> <span class="p">(</span><span class="mf">0.3</span> <span class="o">*</span> <span class="n">stats</span><span class="o">.</span><span class="n">norm</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.7</span> <span class="o">*</span> <span class="n">stats</span><span class="o">.</span><span class="n">norm</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">snis</span><span class="p">(</span><span class="n">gamma_tilde</span><span class="p">,</span> <span class="n">q_scale</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Self-normalized importance sampling with the proposal q = N(0, q_scale^2)"""</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">q_scale</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">gamma_tilde</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">/</span> <span class="n">stats</span><span class="o">.</span><span class="n">norm</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">q_scale</span><span class="p">)</span>   <span class="c1"># unnormalized weights</span>
+    <span class="n">W</span> <span class="o">=</span> <span class="n">w</span> <span class="o">/</span> <span class="n">w</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>                                        <span class="c1"># normalized weights</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">W</span> <span class="o">*</span> <span class="n">x</span><span class="p">),</span> <span class="n">w</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">W</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>     <span class="c1"># mean, Z, ESS</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">q_scale</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">100</span><span class="p">]:</span>
+    <span class="n">runs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">snis</span><span class="p">(</span><span class="n">gamma_tilde</span><span class="p">,</span> <span class="n">q_scale</span><span class="p">,</span> <span class="mi">5000</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">s</span><span class="p">))</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">20</span><span class="p">)])</span>
+    <span class="n">m</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">runs</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">runs</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"q=N(0,</span><span class="si">{</span><span class="n">q_scale</span><span class="si">:</span><span class="s2">&gt;3</span><span class="si">}</span><span class="s2">^2): mean=</span><span class="si">{</span><span class="n">m</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">5.2f</span><span class="si">}</span><span class="s2"> +/- </span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, Z=</span><span class="si">{</span><span class="n">m</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> +/- </span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, ESS=</span><span class="si">{</span><span class="n">m</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">:</span><span class="s2">6.0f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>q=N(0,  5^2): mean= 6.37 +/- 4.96, Z=2.104 +/- 2.137, ESS=    39
+q=N(0, 30^2): mean= 8.06 +/- 0.38, Z=3.002 +/- 0.031, ESS=  3089
+q=N(0,100^2): mean= 8.05 +/- 0.54, Z=2.996 +/- 0.073, ESS=  1171
+</pre></div>
+</div>
+</div>
+</div>
+<p>With a width of 5, the proposal barely reaches the peaks at <span class="math notranslate nohighlight">\(\pm 20\)</span>. The few samples that happen to land near one take almost all the weight, so out of 5,000 samples only 39 count, and the estimate changes wildly from run to run. A width of 30 covers both peaks, and both the mean and <span class="math notranslate nohighlight">\(Z\)</span> come out right. A width of 100 still gives correct answers, but most of the samples land where there’s little probability, so the ESS drops.</p>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../_images/fig3_1_3a_proposal_width.png"><img alt="Left, a proposal that is too narrow, where a few samples carry almost all the weight and the ESS is 11 of 300. Right, a proposal wide enough to cover both peaks, with an ESS of 186 of 300" src="../_images/fig3_1_3a_proposal_width.png" style="width: 100%;" />
+</a>
+</figure>
+<p>These two failures aren’t equally bad. If the proposal is too wide, you just lose efficiency. If it’s too narrow, you can’t trust the answer at all. So when in doubt, give the proposal heavier tails than the target.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you know the function <span class="math notranslate nohighlight">\(\varphi\)</span> in advance, the best place to put your samples is where <span class="math notranslate nohighlight">\(\lvert\varphi(\mathbf{x})\rvert\,\pi(\mathbf{x})\)</span> is large. That’s why moving the proposal out into the tail worked so well for <span class="math notranslate nohighlight">\(P(X &gt; 4)\)</span>.</p>
+</div>
+</section>
+<section id="annealed-importance-sampling-when-a-good-proposal-is-hard-to-find">
+<h2>Annealed importance sampling: when a good proposal is hard to find<a class="headerlink" href="#annealed-importance-sampling-when-a-good-proposal-is-hard-to-find" title="Link to this heading">#</a></h2>
+<p>In high dimensions, or when there are several peaks, it’s hard to come up with one proposal that covers the target well. <strong>Annealed importance sampling (AIS) starts from an easy distribution and moves toward the target through a series of in-between distributions, making many small corrections instead of one big one.</strong></p>
+<p>Let the target be <span class="math notranslate nohighlight">\(p_0(\mathbf{x}) \propto f_0(\mathbf{x})\)</span>, and let <span class="math notranslate nohighlight">\(p_n(\mathbf{x}) \propto f_n(\mathbf{x})\)</span> be a distribution that’s easy to sample from. The prior is a typical choice. The distributions in between are blends of the two.</p>
+<div class="math notranslate nohighlight">
+\[
+f_j(\mathbf{x}) = f_0(\mathbf{x})^{\beta_j}\, f_n(\mathbf{x})^{1 - \beta_j}, \qquad 1 = \beta_0 &gt; \beta_1 &gt; \cdots &gt; \beta_n = 0
+\]</div>
+<p>The number <span class="math notranslate nohighlight">\(\beta_j\)</span> is called the inverse temperature. At 0 you have the easy distribution, and at 1 you have the target. Here’s how to get one sample.</p>
+<ol class="arabic simple">
+<li><p>Start with a draw from the easy distribution, <span class="math notranslate nohighlight">\(\mathbf{v}_{n-1} \sim p_n\)</span>.</p></li>
+<li><p>For <span class="math notranslate nohighlight">\(j = n-1, \dots, 1\)</span>, take one step of a Markov chain <span class="math notranslate nohighlight">\(T_j\)</span> whose <a class="reference internal" href="../ch2/stationary-distribution.html"><span class="std std-doc">stationary distribution</span></a> is <span class="math notranslate nohighlight">\(p_j\)</span>, going from <span class="math notranslate nohighlight">\(\mathbf{v}_j\)</span> to <span class="math notranslate nohighlight">\(\mathbf{v}_{j-1}\)</span>. A single step of <a class="reference internal" href="metropolis-hastings.html"><span class="std std-doc">Metropolis-Hastings</span></a> will do.</p></li>
+<li><p>Use the last state, <span class="math notranslate nohighlight">\(\mathbf{x} = \mathbf{v}_0\)</span>, as the sample. Its weight is the product of the ratios between neighboring distributions along the way.</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[
+w = \frac{f_{n-1}(\mathbf{v}_{n-1})}{f_n(\mathbf{v}_{n-1})}\cdot\frac{f_{n-2}(\mathbf{v}_{n-2})}{f_{n-1}(\mathbf{v}_{n-2})}\cdots\frac{f_0(\mathbf{v}_0)}{f_1(\mathbf{v}_0)}
+\]</div>
+<p>Neighboring distributions are nearly the same, so each ratio is close to 1 and the weights don’t go to extremes. Why is this the right weight? If you treat the whole path <span class="math notranslate nohighlight">\((\mathbf{v}_0, \dots, \mathbf{v}_{n-1})\)</span> as one big variable, AIS is just ordinary importance sampling in that larger space. The average weight estimates the ratio of the two normalizing constants, <span class="math notranslate nohighlight">\(Z_0/Z_n\)</span>, so AIS is often used to compute hard ones like the marginal likelihood.</p>
+<p>Let’s go back to <span class="math notranslate nohighlight">\(\mathcal{N}(0, 5^2)\)</span>, the proposal that failed, and use it as the easy distribution. We’ll raise the number of steps <span class="math notranslate nohighlight">\(K\)</span> between it and the target. With <span class="math notranslate nohighlight">\(K = 1\)</span>, there’s nothing in between.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">ais</span><span class="p">(</span><span class="n">log_f0</span><span class="p">,</span> <span class="n">log_fn</span><span class="p">,</span> <span class="n">sample_fn</span><span class="p">,</span> <span class="n">betas</span><span class="p">,</span> <span class="n">n_chains</span><span class="p">,</span> <span class="n">step</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Annealed importance sampling. betas holds inverse temperatures rising from 0 (easy f_n) to 1 (target f_0).</span>
+<span class="sd">    The in-between distributions are f_j = f_0^beta * f_n^(1 - beta), with one random walk Metropolis step at each.</span>
+<span class="sd">    """</span>
+    <span class="n">log_fj</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">beta</span><span class="p">:</span> <span class="n">beta</span> <span class="o">*</span> <span class="n">log_f0</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">beta</span><span class="p">)</span> <span class="o">*</span> <span class="n">log_fn</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">sample_fn</span><span class="p">(</span><span class="n">n_chains</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span>
+    <span class="n">logw</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_chains</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">beta_prev</span><span class="p">,</span> <span class="n">beta</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">betas</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">betas</span><span class="p">[</span><span class="mi">1</span><span class="p">:]):</span>
+        <span class="n">logw</span> <span class="o">+=</span> <span class="n">log_fj</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span> <span class="o">-</span> <span class="n">log_fj</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">beta_prev</span><span class="p">)</span>       <span class="c1"># update the weights</span>
+        <span class="n">x_new</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="n">step</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="n">n_chains</span><span class="p">)</span>     <span class="c1"># one MH step targeting f_j</span>
+        <span class="n">accept</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">n_chains</span><span class="p">))</span> <span class="o">&lt;=</span> <span class="n">log_fj</span><span class="p">(</span><span class="n">x_new</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span> <span class="o">-</span> <span class="n">log_fj</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">beta</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">accept</span><span class="p">,</span> <span class="n">x_new</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">x</span><span class="p">,</span> <span class="n">logw</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">log_f0</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">gamma_tilde</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="n">log_fn</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">stats</span><span class="o">.</span><span class="n">norm</span><span class="o">.</span><span class="n">logpdf</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">)</span>            <span class="c1"># easy distribution: N(0, 5^2)</span>
+<span class="n">sample_fn</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">n</span><span class="p">,</span> <span class="n">rng</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">K</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1000</span><span class="p">]:</span>
+    <span class="n">runs</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">20</span><span class="p">):</span>
+        <span class="n">x</span><span class="p">,</span> <span class="n">logw</span> <span class="o">=</span> <span class="n">ais</span><span class="p">(</span><span class="n">log_f0</span><span class="p">,</span> <span class="n">log_fn</span><span class="p">,</span> <span class="n">sample_fn</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">K</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="mi">500</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">s</span><span class="p">))</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">logw</span><span class="p">);</span> <span class="n">W</span> <span class="o">=</span> <span class="n">w</span> <span class="o">/</span> <span class="n">w</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="n">runs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">W</span> <span class="o">*</span> <span class="n">x</span><span class="p">),</span> <span class="n">w</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">W</span><span class="o">**</span><span class="mi">2</span><span class="p">)))</span>
+    <span class="n">m</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">runs</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">runs</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"K=</span><span class="si">{</span><span class="n">K</span><span class="si">:</span><span class="s2">&gt;4</span><span class="si">}</span><span class="s2">: mean=</span><span class="si">{</span><span class="n">m</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">5.2f</span><span class="si">}</span><span class="s2"> +/- </span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, Z=</span><span class="si">{</span><span class="n">m</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> +/- </span><span class="si">{</span><span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, ESS=</span><span class="si">{</span><span class="n">m</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">:</span><span class="s2">4.0f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>K=   1: mean= 4.86 +/- 5.53, Z=1.712 +/- 1.597, ESS=  23
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>K=  10: mean= 6.92 +/- 3.55, Z=2.334 +/- 0.528, ESS=  59
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>K= 100: mean= 7.87 +/- 0.92, Z=2.972 +/- 0.122, ESS= 246
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>K=1000: mean= 7.93 +/- 0.82, Z=3.004 +/- 0.033, ESS= 469
+</pre></div>
+</div>
+</div>
+</div>
+<p>These runs use 500 samples each. With nothing in between, the ESS is 23 and the estimate of <span class="math notranslate nohighlight">\(Z\)</span> is all over the place. With 1,000 steps, the same starting distribution gives <span class="math notranslate nohighlight">\(Z = 3.00\)</span>, and the ESS climbs to 469.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The formulas above number the distributions backward, from <span class="math notranslate nohighlight">\(n\)</span> down to 0. The code simply raises <span class="math notranslate nohighlight">\(\beta\)</span> from 0 to 1, which is the same thing. AIS was proposed by Neal (2001).</p>
+</div>
+<p>That’s it for methods that draw independent samples. Next, we’ll look at what to do when even these break down.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch3"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="rejection-sampling.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">3.1.2 Rejection Sampling</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="mcmc.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">3.2 Markov Chain Monte Carlo</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-samples-from-the-wrong-distribution">Using samples from the wrong distribution</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-the-probability-of-a-rare-event">Example: the probability of a rare event</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-if-we-don-t-know-the-normalizing-constant">What if we don’t know the normalizing constant?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-do-we-choose-a-proposal">How do we choose a proposal?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#annealed-importance-sampling-when-a-good-proposal-is-hard-to-find">Annealed importance sampling: when a good proposal is hard to find</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Yunjung Kim
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

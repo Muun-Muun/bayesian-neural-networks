@@ -197,4 +197,4 @@ print(f"flow sunny->cloudy: {F[0, 1]:.4f}  cloudy->sunny: {F[1, 0]:.4f}")
 
 With only two states, there's just one route between them, so the stationary distribution always satisfies detailed balance.
 
-Now turn the idea around. Suppose you already know which distribution $\boldsymbol{\pi}$ you want. If you design the transition rule to satisfy detailed balance, and make sure the chain is ergodic, it will settle into $\boldsymbol{\pi}$ no matter where it starts. Let it run, and you're drawing samples from the distribution you chose. That's the idea behind **Markov chain Monte Carlo (MCMC)**, and it's where Chapter 3 picks up.
+Now turn the idea around. Suppose you already know which distribution $\boldsymbol{\pi}$ you want. If you design the transition rule to satisfy detailed balance, and make sure the chain is ergodic, it will settle into $\boldsymbol{\pi}$ no matter where it starts. Let it run, and you're drawing samples from the distribution you chose. That's the idea behind **Markov chain Monte Carlo (MCMC)**, and it's where [Chapter 3](../ch3/index.md) picks up.

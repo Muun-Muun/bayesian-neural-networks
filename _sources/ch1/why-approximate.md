@@ -76,4 +76,4 @@ $$
 p(y \mid \mathcal{D}) \approx \frac{1}{S}\sum_{s=1}^{S} p(y \mid \boldsymbol{\theta}_s), \qquad \boldsymbol{\theta}_s \sim p(\boldsymbol{\theta} \mid \mathcal{D})
 $$
 
-That leaves one question: how do you draw samples from a posterior when you don't even know its normalizing constant? Chapter 3 answers it with Markov chain Monte Carlo (MCMC), which relies on a surprising fact. Run the right kind of Markov chain for long enough, and the states it visits follow the distribution you want. To see why that works, we first need to know what a [Markov chain](../ch2/index.md) is.
+That leaves one question: how do you draw samples from a posterior when you don't even know its normalizing constant? [Chapter 3](../ch3/index.md) answers it with Markov chain Monte Carlo (MCMC), which relies on a surprising fact. Run the right kind of Markov chain for long enough, and the states it visits follow the distribution you want. To see why that works, we first need to know what a [Markov chain](../ch2/index.md) is.

@@ -1,0 +1,733 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3.3.1 The Particle Filter &#8212; The Basic: Bayesian Neural Networks</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=3261a3f2" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch3/particle-filter';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/mathjax/tex-mml-chtml.js?v=cadf963e"></script>
+    <script src="../_static/mathjax/input/tex/extensions/colortbl.js?v=ba050ea3"></script>
+    <script src="../_static/mathjax/input/tex/extensions/noundefined.js?v=65a8a885"></script>
+    <script src="../_static/mathjax/input/tex/extensions/mathtools.js?v=bddee611"></script>
+    <script src="../_static/mathjax/input/tex/extensions/textcomp.js?v=348920d7"></script>
+    <script src="../_static/mathjax/input/tex/extensions/noerrors.js?v=b1a2bfd9"></script>
+    <script src="../_static/mathjax/input/tex/extensions/textmacros.js?v=3b41de77"></script>
+    <script src="../_static/mathjax/input/tex/extensions/upgreek.js?v=dff73ccc"></script>
+    <script src="../_static/mathjax/input/tex/extensions/newcommand.js?v=5bfe4435"></script>
+    <script src="../_static/mathjax/input/tex/extensions/extpfeil.js?v=fa6ebf59"></script>
+    <script src="../_static/mathjax/input/tex/extensions/configmacros.js?v=4d4ebb2a"></script>
+    <script src="../_static/mathjax/input/tex/extensions/tagformat.js?v=86c0eae3"></script>
+    <script src="../_static/mathjax/input/tex/extensions/colorv2.js?v=2f91c6d6"></script>
+    <script src="../_static/mathjax/input/tex/extensions/autoload.js?v=85545ff9"></script>
+    <script src="../_static/mathjax/input/tex/extensions/braket.js?v=e223ba36"></script>
+    <script src="../_static/mathjax/input/tex/extensions/centernot.js?v=8b397357"></script>
+    <script src="../_static/mathjax/input/tex/extensions/bbox.js?v=e139fad4"></script>
+    <script src="../_static/mathjax/input/tex/extensions/ams.js?v=e072772d"></script>
+    <script src="../_static/mathjax/input/tex/extensions/enclose.js?v=174a690e"></script>
+    <script src="../_static/mathjax/input/tex/extensions/action.js?v=696f1726"></script>
+    <script src="../_static/mathjax/input/tex/extensions/empheq.js?v=a3057101"></script>
+    <script src="../_static/mathjax/input/tex/extensions/gensymb.js?v=dbc924b9"></script>
+    <script src="../_static/mathjax/input/tex/extensions/cases.js?v=7994adbb"></script>
+    <script src="../_static/mathjax/input/tex/extensions/verb.js?v=7b03c849"></script>
+    <script src="../_static/mathjax/input/tex/extensions/color.js?v=e9a3d36a"></script>
+    <script src="../_static/mathjax/input/tex/extensions/physics.js?v=ba06b423"></script>
+    <script src="../_static/mathjax/input/tex/extensions/boldsymbol.js?v=0b4e2edd"></script>
+    <script src="../_static/mathjax/input/tex/extensions/all-packages.js?v=c9f6a57a"></script>
+    <script src="../_static/mathjax/input/tex/extensions/unicode.js?v=e32cd835"></script>
+    <script src="../_static/mathjax/input/tex/extensions/amscd.js?v=dba1eb34"></script>
+    <script src="../_static/mathjax/input/tex/extensions/bussproofs.js?v=d566b2bd"></script>
+    <script src="../_static/mathjax/input/tex/extensions/setoptions.js?v=ec447207"></script>
+    <script src="../_static/mathjax/input/tex/extensions/mhchem.js?v=41650ffb"></script>
+    <script src="../_static/mathjax/input/tex/extensions/require.js?v=9fb67e91"></script>
+    <script src="../_static/mathjax/input/tex/extensions/html.js?v=64a89671"></script>
+    <script src="../_static/mathjax/input/tex/extensions/cancel.js?v=b37feaa7"></script>
+    <link rel="canonical" href="https://muun-muun.github.io/bayesian-neural-networks/ch3/particle-filter.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="3.3.2 Resampling Methods" href="resampling.html" />
+    <link rel="prev" title="3.3 Sequential Monte Carlo" href="sequential-monte-carlo.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">The Basic: Bayesian Neural Networks</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    The Basic: Bayesian Neural Networks
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/index.html">1. Bayesian Statistics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/bayes-rule.html">1.1 Bayes’ Rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/bayesian-inference.html">1.2 Bayesian Inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/conjugate-priors.html">1.3 Conjugate Priors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/choosing-a-prior.html">1.4 Choosing a Prior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/model-selection.html">1.5 Bayesian Model Selection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/why-approximate.html">1.6 Why We Need Approximations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch2/index.html">2. Markov Chains</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/markov-property.html">2.1 The Markov Property</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/markov-chain.html">2.2 Markov Chains</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/transition-matrix.html">2.3 The Transition Kernel and Transition Matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/stationary-distribution.html">2.4 The Stationary Distribution</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">3. Sampling-Based Inference</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="monte-carlo.html">3.1 Monte Carlo</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="simple-distributions.html">3.1.1 Sampling from Simple Distributions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rejection-sampling.html">3.1.2 Rejection Sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="importance-sampling.html">3.1.3 Importance Sampling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="mcmc.html">3.2 Markov Chain Monte Carlo</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="metropolis-hastings.html">3.2.1 Metropolis-Hastings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gibbs-sampling.html">3.2.2 Gibbs Sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hamiltonian-monte-carlo.html">3.2.3 Hamiltonian Monte Carlo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="convergence.html">3.2.4 MCMC Convergence</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="sequential-monte-carlo.html">3.3 Sequential Monte Carlo</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3 current active"><a class="current reference internal" href="#">3.3.1 The Particle Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="resampling.html">3.3.2 Resampling Methods</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>3.3.1 The Particle Filter</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#starting-from-importance-sampling">Starting from importance sampling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sequential-importance-sampling-adding-one-step-at-a-time">Sequential importance sampling: adding one step at a time</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#weight-degeneracy">Weight degeneracy</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resampling-keeping-the-weight-spread-out">Resampling: keeping the weight spread out</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-bootstrap-filter">The bootstrap filter</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#path-degeneracy">Path degeneracy</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-probability-of-all-the-data">The probability of all the data</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="the-particle-filter">
+<h1>3.3.1 The Particle Filter<a class="headerlink" href="#the-particle-filter" title="Link to this heading">#</a></h1>
+<p>A <strong>particle filter</strong> represents the posterior of a state-space model, <span class="math notranslate nohighlight">\(p(\mathbf{z}_t \mid \mathbf{y}_{1:t})\)</span>, with a set of weighted samples, and updates that set each time an observation arrives. It’s importance sampling, extended through time one step after another, with resampling along the way to clear out the particles that aren’t helping.</p>
+<p>Back to the GPS example from <a class="reference internal" href="sequential-monte-carlo.html"><span class="std std-doc">Section 3.3</span></a>. A particle is one guess: “I’m here right now.” A particle filter keeps hundreds of guesses going at once. The ones that agree with the readings survive, and the ones that don’t are dropped.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>State-space models and filtering get a chapter of their own, Chapter 8. If the model is linear and Gaussian, you don’t need particles at all, because the Kalman filter gives you the exact answer.</p>
+</div>
+<section id="starting-from-importance-sampling">
+<h2>Starting from importance sampling<a class="headerlink" href="#starting-from-importance-sampling" title="Link to this heading">#</a></h2>
+<p>If we can’t sample from the target <span class="math notranslate nohighlight">\(\pi_t\)</span> directly, we draw samples <span class="math notranslate nohighlight">\(\mathbf{z}^i_{1:t}\)</span> from an easier <strong>proposal distribution</strong> <span class="math notranslate nohighlight">\(q_t\)</span> and weight them by the ratio of the two. Normalize the weights, and you have <a class="reference internal" href="importance-sampling.html"><span class="std std-doc">self-normalized importance sampling</span></a>.</p>
+<div class="math notranslate nohighlight">
+\[
+\tilde w^i_t = \frac{\tilde\gamma_t(\mathbf{z}^i_{1:t})}{q_t(\mathbf{z}^i_{1:t})}, \qquad W^i_t = \frac{\tilde w^i_t}{\sum_{j} \tilde w^j_t}, \qquad \pi_t(\mathbf{z}_{1:t}) \approx \sum_{i=1}^{N_s} W^i_t\, \delta(\mathbf{z}_{1:t} - \mathbf{z}^i_{1:t})
+\]</div>
+<p>Here <span class="math notranslate nohighlight">\(\tilde w^i_t\)</span> are the unnormalized weights, and <span class="math notranslate nohighlight">\(W^i_t\)</span> are the same weights scaled to add up to 1. <strong>So the target is represented by <span class="math notranslate nohighlight">\(N_s\)</span> particles with weights <span class="math notranslate nohighlight">\(W^i_t\)</span>, and any expectation is a weighted average, <span class="math notranslate nohighlight">\(\sum_i W^i_t\, \phi(\mathbf{z}^i_{1:t})\)</span>.</strong></p>
+<p>The trouble is that <span class="math notranslate nohighlight">\(\mathbf{z}_{1:t}\)</span> gets longer as time goes on. The higher the dimension, the harder it is to find a proposal that covers the high-probability region. If we did importance sampling from scratch at every time step, nearly all the samples would end up with useless weights.</p>
+</section>
+<section id="sequential-importance-sampling-adding-one-step-at-a-time">
+<h2>Sequential importance sampling: adding one step at a time<a class="headerlink" href="#sequential-importance-sampling-adding-one-step-at-a-time" title="Link to this heading">#</a></h2>
+<p>What if we keep the path so far, <span class="math notranslate nohighlight">\(\mathbf{z}^i_{1:t-1}\)</span>, and only add the new state <span class="math notranslate nohighlight">\(\mathbf{z}^i_t\)</span>? That’s <strong>sequential importance sampling (SIS)</strong>. We choose the proposal to be the previous proposal times a one-step conditional.</p>
+<div class="math notranslate nohighlight">
+\[
+q_t(\mathbf{z}_{1:t}) = q_{t-1}(\mathbf{z}_{1:t-1})\, q_t(\mathbf{z}_t \mid \mathbf{z}_{1:t-1})
+\]</div>
+<p>Then the weights can be updated step by step too. <strong>The new weight is the old weight times an incremental weight <span class="math notranslate nohighlight">\(\alpha_t\)</span>, so there’s no need to go back over the whole path.</strong></p>
+<div class="math notranslate nohighlight">
+\[
+\tilde w_t(\mathbf{z}_{1:t}) = \tilde w_{t-1}(\mathbf{z}_{1:t-1})\,\alpha_t(\mathbf{z}_{1:t}), \qquad
+\alpha_t(\mathbf{z}_{1:t}) = \frac{\tilde\gamma_t(\mathbf{z}_{1:t})}{\tilde\gamma_{t-1}(\mathbf{z}_{1:t-1})\, q_t(\mathbf{z}_t \mid \mathbf{z}_{1:t-1})}
+\]</div>
+<p>In a state-space model, <span class="math notranslate nohighlight">\(\tilde\gamma_t = p(\mathbf{y}_t \mid \mathbf{z}_t)\,p(\mathbf{z}_t \mid \mathbf{z}_{t-1})\,\tilde\gamma_{t-1}\)</span>, so this gets simpler.</p>
+<div class="math notranslate nohighlight">
+\[
+\alpha_t = \frac{p(\mathbf{y}_t \mid \mathbf{z}_t)\, p(\mathbf{z}_t \mid \mathbf{z}_{t-1})}{q_t(\mathbf{z}_t \mid \mathbf{z}_{1:t-1})}
+\]</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Multiply enough weights together and the numbers underflow to zero. In code, we add log weights instead and normalize them with log-sum-exp.</p>
+</div>
+<section id="weight-degeneracy">
+<h3>Weight degeneracy<a class="headerlink" href="#weight-degeneracy" title="Link to this heading">#</a></h3>
+<p>SIS has a serious weakness. As time goes on, one particle ends up with almost all the weight, and the others drop to nearly zero. This is called <strong>weight degeneracy</strong>.</p>
+<p>It happens because each particle has to explain every observation so far, all on its own. A weight is a long product of likelihoods, so the gaps between particles grow exponentially with time. After normalizing, only the best path has a weight near 1. On the left below is SIS with 5 particles. In just a few steps, one of them has it all.</p>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../_images/fig3_3_1a_sis_vs_sisr.png"><img alt="Bubble size shows the weight of 5 particles over 7 steps. Left, with SIS, one particle takes over. Right, with resampling at every step, the weight stays spread across several particles" src="../_images/fig3_3_1a_sis_vs_sisr.png" style="width: 95%;" />
+</a>
+</figure>
+</section>
+</section>
+<section id="resampling-keeping-the-weight-spread-out">
+<h2>Resampling: keeping the weight spread out<a class="headerlink" href="#resampling-keeping-the-weight-spread-out" title="Link to this heading">#</a></h2>
+<p><strong>Don’t keep carrying particles with tiny weights. At every step, redraw the particles in proportion to their weights, and extend only the ones that survive.</strong> This is <strong>resampling</strong>, and SIS with resampling is called <strong>SISR</strong>.</p>
+<p>Here’s one step of SISR.</p>
+<ol class="arabic simple">
+<li><p>Draw <span class="math notranslate nohighlight">\(N_s\)</span> ancestor indices <span class="math notranslate nohighlight">\(a^i_{t-1}\)</span> in proportion to the previous weights <span class="math notranslate nohighlight">\(W^{1:N_s}_{t-1}\)</span>, and replace the particles with <span class="math notranslate nohighlight">\(\mathbf{z}^{a^i}_{1:t-1}\)</span>. Set every weight back to <span class="math notranslate nohighlight">\(1/N_s\)</span>.</p></li>
+<li><p>Extend each particle by one step, <span class="math notranslate nohighlight">\(\mathbf{z}^i_t \sim q_t(\mathbf{z}_t \mid \mathbf{z}^i_{1:t-1})\)</span>.</p></li>
+<li><p>Compute the incremental weights <span class="math notranslate nohighlight">\(\tilde w^i_t = \alpha^i_t\)</span> and normalize them.</p></li>
+</ol>
+<p>The right side of the figure shows SISR. The gray lines connect each particle to the ancestor it was copied from, and the weight is now shared among several particles. Heavy particles get copied more than once and light ones disappear, so the particles keep gathering where the probability is high.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Resampling doesn’t change the answer on average. If you draw indices in proportion to <span class="math notranslate nohighlight">\(W^i\)</span>, the expected value of the average over the resampled particles equals the original weighted average <span class="math notranslate nohighlight">\(\sum_i W^i f(\mathbf{z}^i)\)</span>. It does add some noise, though, so how you draw them matters. That’s the topic of the <a class="reference internal" href="resampling.html"><span class="std std-doc">next section</span></a>.</p>
+</div>
+<section id="the-bootstrap-filter">
+<h3>The bootstrap filter<a class="headerlink" href="#the-bootstrap-filter" title="Link to this heading">#</a></h3>
+<p>The simplest SISR uses the model’s own dynamics <span class="math notranslate nohighlight">\(p(\mathbf{z}_t \mid \mathbf{z}_{t-1})\)</span> as the proposal. That’s the <strong>bootstrap filter</strong>. The dynamics cancel in the incremental weight, and only the likelihood of the observation is left.</p>
+<div class="math notranslate nohighlight">
+\[
+\alpha_t = \frac{p(\mathbf{y}_t \mid \mathbf{z}_t)\, p(\mathbf{z}_t \mid \mathbf{z}_{t-1})}{p(\mathbf{z}_t \mid \mathbf{z}_{t-1})} = p(\mathbf{y}_t \mid \mathbf{z}_t)
+\]</div>
+<p>This is exactly the predict, weight, resample cycle from Section 3.3. All it asks is that you can simulate the dynamics, so it works even for models such as differential equations, where it’s hard to write down a transition probability.</p>
+<p>Let’s try it on a one-dimensional nonlinear state-space model. The state <span class="math notranslate nohighlight">\(z_t\)</span> moves according to a nonlinear function, and the observation <span class="math notranslate nohighlight">\(y_t\)</span> is the state plus noise.</p>
+<div class="math notranslate nohighlight">
+\[
+z_t = \frac{z_{t-1}}{2} + \frac{25\, z_{t-1}}{1 + z_{t-1}^2} + 8\cos(1.2\,t) + v_t, \qquad y_t = z_t + w_t, \qquad v_t \sim \mathcal{N}(0, 10),\ w_t \sim \mathcal{N}(0, 4)
+\]</div>
+<p>The dynamics are nonlinear, so a Kalman filter wouldn’t be exact here. Below are one function that generates data from the model and one that runs the filter. The <code class="docutils literal notranslate"><span class="pre">resample</span></code> argument switches between SISR and SIS.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">logsumexp</span><span class="p">(</span><span class="n">a</span><span class="p">):</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">m</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">m</span><span class="p">)))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">simulate_ssm</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">q</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">4.0</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Generate hidden states z and observations y from a nonlinear state-space model."""</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">z</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">T</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">T</span><span class="p">)</span>
+    <span class="n">z_prev</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">5.0</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">T</span><span class="p">):</span>
+        <span class="n">z</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">z_prev</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">+</span> <span class="mi">25</span> <span class="o">*</span> <span class="n">z_prev</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">z_prev</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="mi">8</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">1.2</span> <span class="o">*</span> <span class="p">(</span><span class="n">t</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span> \
+               <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">q</span><span class="p">))</span>
+        <span class="n">y</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">z</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">r</span><span class="p">))</span>
+        <span class="n">z_prev</span> <span class="o">=</span> <span class="n">z</span><span class="p">[</span><span class="n">t</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">z</span><span class="p">,</span> <span class="n">y</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">particle_filter</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">n_particles</span><span class="p">,</span> <span class="n">q</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">4.0</span><span class="p">,</span> <span class="n">resample</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Bootstrap particle filter (resample=True) or SIS (resample=False).</span>
+<span class="sd">    The proposal is the dynamics p(z_t | z_{t-1}), and the incremental weight is the likelihood p(y_t | z_t).</span>
+<span class="sd">    """</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">T</span><span class="p">,</span> <span class="n">N</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">),</span> <span class="n">n_particles</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">5.0</span><span class="p">),</span> <span class="n">N</span><span class="p">)</span>                 <span class="c1"># z_0 ~ p(z_0)</span>
+    <span class="n">logw</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">N</span><span class="p">))</span>                        <span class="c1"># normalized log weights</span>
+    <span class="n">means</span><span class="p">,</span> <span class="n">ess</span><span class="p">,</span> <span class="n">log_Z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">T</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">T</span><span class="p">),</span> <span class="mf">0.0</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">T</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">resample</span><span class="p">:</span>                                     <span class="c1"># draw ancestors in proportion to the weights</span>
+            <span class="n">a</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="n">N</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">logw</span><span class="p">))</span>
+            <span class="n">z</span><span class="p">,</span> <span class="n">logw</span> <span class="o">=</span> <span class="n">z</span><span class="p">[</span><span class="n">a</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">N</span><span class="p">))</span>
+        <span class="c1"># 1) predict: move one step with the dynamics</span>
+        <span class="n">z</span> <span class="o">=</span> <span class="n">z</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">+</span> <span class="mi">25</span> <span class="o">*</span> <span class="n">z</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">z</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="mi">8</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mf">1.2</span> <span class="o">*</span> <span class="p">(</span><span class="n">t</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">q</span><span class="p">),</span> <span class="n">N</span><span class="p">)</span>
+        <span class="c1"># 2) weight: multiply by the likelihood (add, in logs)</span>
+        <span class="n">loglik</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">r</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">-</span> <span class="n">z</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="n">r</span>
+        <span class="n">logw_un</span> <span class="o">=</span> <span class="n">logw</span> <span class="o">+</span> <span class="n">loglik</span>
+        <span class="n">log_Z</span> <span class="o">+=</span> <span class="n">logsumexp</span><span class="p">(</span><span class="n">logw_un</span><span class="p">)</span>                      <span class="c1"># accumulate the estimate of log p(y_t | y_{1:t-1})</span>
+        <span class="n">logw</span> <span class="o">=</span> <span class="n">logw_un</span> <span class="o">-</span> <span class="n">logsumexp</span><span class="p">(</span><span class="n">logw_un</span><span class="p">)</span>
+        <span class="n">W</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">logw</span><span class="p">)</span>
+        <span class="n">means</span><span class="p">[</span><span class="n">t</span><span class="p">],</span> <span class="n">ess</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">W</span> <span class="o">*</span> <span class="n">z</span><span class="p">),</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">W</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">means</span><span class="o">=</span><span class="n">means</span><span class="p">,</span> <span class="n">ess</span><span class="o">=</span><span class="n">ess</span><span class="p">,</span> <span class="n">log_Z</span><span class="o">=</span><span class="n">log_Z</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>We’ll run SIS and SISR with 500 particles and compare two numbers: the error of the posterior mean (RMSE), and the <strong>effective sample size (ESS)</strong>, <span class="math notranslate nohighlight">\(1/\sum_i (W^i_t)^2\)</span>. The ESS is close to the number of particles <span class="math notranslate nohighlight">\(N_s\)</span> when the weights are even, and close to 1 when one particle has all the weight.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">z</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">simulate_ssm</span><span class="p">(</span><span class="n">T</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">rs</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"SIS "</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span> <span class="p">(</span><span class="s2">"SISR"</span><span class="p">,</span> <span class="kc">True</span><span class="p">)]:</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">particle_filter</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">n_particles</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">resample</span><span class="o">=</span><span class="n">rs</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">rmse</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">out</span><span class="p">[</span><span class="s2">"means"</span><span class="p">]</span> <span class="o">-</span> <span class="n">z</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: RMSE=</span><span class="si">{</span><span class="n">rmse</span><span class="si">:</span><span class="s2">5.2f</span><span class="si">}</span><span class="s2">, ESS at t=1,10,50 = "</span>
+          <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">out</span><span class="p">[</span><span class="s1">'ess'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">6.1f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">out</span><span class="p">[</span><span class="s1">'ess'</span><span class="p">][</span><span class="mi">9</span><span class="p">]</span><span class="si">:</span><span class="s2">6.1f</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">out</span><span class="p">[</span><span class="s1">'ess'</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">6.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>SIS : RMSE= 5.79, ESS at t=1,10,50 =   67.0,    2.6,    1.4
+SISR: RMSE= 1.52, ESS at t=1,10,50 =   64.9,  345.7,  337.3
+</pre></div>
+</div>
+</div>
+</div>
+<p>With SIS, the ESS is down to 2.6 after only 10 steps. Out of 500 particles, just two or three are doing any work. With SISR, it’s still above 300 after 50 steps, and the error is 1.52, smaller than the standard deviation of the observation noise, which is 2. In the figure, the light green dots are the particles at each time step, and the dashed line is their weighted average.</p>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../_images/fig3_3_1b_bootstrap_result.png"><img alt="The particle filter mean closely follows the true state over 50 steps, with the particles spread around it" src="../_images/fig3_3_1b_bootstrap_result.png" style="width: 100%;" />
+</a>
+</figure>
+</section>
+<section id="path-degeneracy">
+<h3>Path degeneracy<a class="headerlink" href="#path-degeneracy" title="Link to this heading">#</a></h3>
+<p>Resampling keeps the weights from collapsing, but it causes a different problem. Every time we resample, some particles are copied and some disappear. Trace the survivors back through their ancestors, and you soon find only a few. This is <strong>path degeneracy</strong>.</p>
+<p>Here we ran 10 particles for 20 steps and drew in green only the ancestors of the particles still alive at the end. Go back past step 17, and every path merges into a single particle. How far back you have to go for that to happen is called the <strong>coalescence time</strong>.</p>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../_images/fig3_3_1c_path_degeneracy.png"><img alt="Ancestor paths of 10 particles over 20 steps. All the surviving paths merge into one common ancestor at step 17" src="../_images/fig3_3_1c_path_degeneracy.png" style="width: 95%;" />
+</a>
+</figure>
+<p>This does no harm if you only want the distribution at the current time, <span class="math notranslate nohighlight">\(p(\mathbf{z}_t \mid \mathbf{y}_{1:t})\)</span>. But if you want the whole path, <span class="math notranslate nohighlight">\(p(\mathbf{z}_{1:t} \mid \mathbf{y}_{1:t})\)</span>, the distant past is represented by just one particle. One way to reduce the problem is to resample only when you need to, and we’ll do that in the <a class="reference internal" href="resampling.html"><span class="std std-doc">next section</span></a>.</p>
+</section>
+</section>
+<section id="the-probability-of-all-the-data">
+<h2>The probability of all the data<a class="headerlink" href="#the-probability-of-all-the-data" title="Link to this heading">#</a></h2>
+<p>Along with the posterior, a particle filter estimates the probability of all the observations, the marginal likelihood <span class="math notranslate nohighlight">\(Z_T = p(\mathbf{y}_{1:T})\)</span>. <strong>At each step, the average unnormalized weight <span class="math notranslate nohighlight">\(\hat Z_t\)</span> estimates <span class="math notranslate nohighlight">\(p(\mathbf{y}_t \mid \mathbf{y}_{1:t-1})\)</span>. Multiply them all together and you have an estimate of the marginal likelihood.</strong></p>
+<div class="math notranslate nohighlight">
+\[
+\hat Z_T = \prod_{t=1}^{T} \hat Z_t, \qquad \hat Z_t = \frac{1}{N_s}\sum_{i=1}^{N_s} \tilde w^i_t
+\]</div>
+<p>That’s what <code class="docutils literal notranslate"><span class="pre">log_Z</span></code> holds in the code, as a logarithm. You’d use it to estimate the parameters of a model or to <a class="reference internal" href="../ch1/model-selection.html"><span class="std std-doc">compare two models</span></a>. Let’s run the filter 20 times each for a few different numbers of particles.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">N</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">5000</span><span class="p">]:</span>
+    <span class="n">logZ</span> <span class="o">=</span> <span class="p">[</span><span class="n">particle_filter</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">n_particles</span><span class="o">=</span><span class="n">N</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">s</span><span class="p">)[</span><span class="s2">"log_Z"</span><span class="p">]</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">20</span><span class="p">)]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"N=</span><span class="si">{</span><span class="n">N</span><span class="si">:</span><span class="s2">&gt;5</span><span class="si">}</span><span class="s2">: log Z = </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">logZ</span><span class="p">)</span><span class="si">:</span><span class="s2">7.2f</span><span class="si">}</span><span class="s2"> +/- </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">logZ</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>N=   50: log Z = -141.33 +/- 9.31
+N=  500: log Z = -136.99 +/- 0.56
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>N= 5000: log Z = -136.68 +/- 0.17
+</pre></div>
+</div>
+</div>
+</div>
+<p>The more particles we use, the less the estimates vary. Why is the average of the log lower when there are few particles? The estimate <span class="math notranslate nohighlight">\(\hat Z_T\)</span> itself is unbiased, but taking the logarithm pulls the average down.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The example is based on the nonlinear benchmark in Gordon, Salmond, and Smith (1993), the paper that introduced the bootstrap filter. We simplified the observation equation to <span class="math notranslate nohighlight">\(y_t = z_t + w_t\)</span>.</p>
+</div>
+<p>Resampling is what made this work, but it added some noise of its own. Next, we’ll see <a class="reference internal" href="resampling.html"><span class="std std-doc">how to resample with less noise</span></a>, and how to do it less often.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch3"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="sequential-monte-carlo.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">3.3 Sequential Monte Carlo</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="resampling.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">3.3.2 Resampling Methods</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#starting-from-importance-sampling">Starting from importance sampling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sequential-importance-sampling-adding-one-step-at-a-time">Sequential importance sampling: adding one step at a time</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#weight-degeneracy">Weight degeneracy</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resampling-keeping-the-weight-spread-out">Resampling: keeping the weight spread out</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-bootstrap-filter">The bootstrap filter</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#path-degeneracy">Path degeneracy</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-probability-of-all-the-data">The probability of all the data</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Yunjung Kim
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

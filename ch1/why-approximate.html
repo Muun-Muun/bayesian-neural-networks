@@ -269,6 +269,27 @@
 <li class="toctree-l2"><a class="reference internal" href="../ch2/stationary-distribution.html">2.4 The Stationary Distribution</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch3/index.html">3. Sampling-Based Inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch3/monte-carlo.html">3.1 Monte Carlo</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/simple-distributions.html">3.1.1 Sampling from Simple Distributions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/rejection-sampling.html">3.1.2 Rejection Sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/importance-sampling.html">3.1.3 Importance Sampling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch3/mcmc.html">3.2 Markov Chain Monte Carlo</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/metropolis-hastings.html">3.2.1 Metropolis-Hastings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/gibbs-sampling.html">3.2.2 Gibbs Sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/hamiltonian-monte-carlo.html">3.2.3 Hamiltonian Monte Carlo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/convergence.html">3.2.4 MCMC Convergence</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch3/sequential-monte-carlo.html">3.3 Sequential Monte Carlo</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/particle-filter.html">3.3.1 The Particle Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/resampling.html">3.3.2 Resampling Methods</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
 </ul>
 
     </div>
@@ -498,7 +519,7 @@ D=100: 100 points per axis -&gt; 10^200 grid points
 \[
 p(y \mid \mathcal{D}) \approx \frac{1}{S}\sum_{s=1}^{S} p(y \mid \boldsymbol{\theta}_s), \qquad \boldsymbol{\theta}_s \sim p(\boldsymbol{\theta} \mid \mathcal{D})
 \]</div>
-<p>That leaves one question: how do you draw samples from a posterior when you don’t even know its normalizing constant? Chapter 3 answers it with Markov chain Monte Carlo (MCMC), which relies on a surprising fact. Run the right kind of Markov chain for long enough, and the states it visits follow the distribution you want. To see why that works, we first need to know what a <a class="reference internal" href="../ch2/index.html"><span class="std std-doc">Markov chain</span></a> is.</p>
+<p>That leaves one question: how do you draw samples from a posterior when you don’t even know its normalizing constant? <a class="reference internal" href="../ch3/index.html"><span class="std std-doc">Chapter 3</span></a> answers it with Markov chain Monte Carlo (MCMC), which relies on a surprising fact. Run the right kind of Markov chain for long enough, and the states it visits follow the distribution you want. To see why that works, we first need to know what a <a class="reference internal" href="../ch2/index.html"><span class="std std-doc">Markov chain</span></a> is.</p>
 </section>
 </section>
 
