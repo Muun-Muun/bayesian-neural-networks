@@ -32,3 +32,19 @@ chapters:
         sections:
           - file: ch3/particle-filter
           - file: ch3/resampling
+  - file: ch4/index
+    sections:
+      - file: ch4/what-is-a-gp
+      - file: ch4/kernels
+        sections:
+          - file: ch4/stationary-kernels
+          - file: ch4/combining-kernels
+      - file: ch4/gp-regression
+        sections:
+          - file: ch4/predictions
+          - file: ch4/weight-space
+          - file: ch4/marginal-likelihood
+      - file: ch4/learning-the-kernel
+        sections:
+          - file: ch4/hyperparameters
+      - file: ch4/gps-and-neural-networks
