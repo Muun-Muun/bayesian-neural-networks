@@ -72,3 +72,26 @@ chapters:
           - file: ch6/thompson-sampling
       - file: ch6/comparing-acquisition-functions
       - file: ch6/hyperparameter-tuning
+  - file: ch7/index
+    sections:
+      - file: ch7/what-is-a-bnn
+      - file: ch7/weight-priors
+      - file: ch7/approximating-the-posterior
+        sections:
+          - file: ch7/laplace
+          - file: ch7/bayes-by-backprop
+          - file: ch7/mc-dropout
+          - file: ch7/deep-ensembles
+          - file: ch7/hmc-and-sgld
+      - file: ch7/evaluating-uncertainty
+  - file: ch8/index
+    sections:
+      - file: ch8/state-space-models
+      - file: ch8/filtering-and-smoothing
+      - file: ch8/kalman-filter
+      - file: ch8/kalman-smoother
+      - file: ch8/nonlinear-filters
+        sections:
+          - file: ch8/extended-kalman-filter
+          - file: ch8/unscented-kalman-filter
+      - file: ch8/orbit-determination

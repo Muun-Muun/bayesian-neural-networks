@@ -128,7 +128,7 @@ for lo, hi in [(0, 10), (90, 100), (450, 500), (1400, 1500)]:
 ```
 
 :::{note}
-In real code, you don't derive gradients by hand. You leave that to automatic differentiation in PyTorch or JAX. Just write `z = mu + sigma * eps`, and backpropagation does the rest. Apply this to the weights of a neural network and you have Bayes by Backprop, which we'll get to in Chapter 7.
+In real code, you don't derive gradients by hand. You leave that to automatic differentiation in PyTorch or JAX. Just write `z = mu + sigma * eps`, and backpropagation does the rest. Apply this to the weights of a neural network and you have Bayes by Backprop, which we'll get to in [Chapter 7](../ch7/bayes-by-backprop.md).
 :::
 
 ## What if it isn't Gaussian?

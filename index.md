@@ -10,7 +10,7 @@ You'll need some basic probability, a little linear algebra, and enough Python t
 
 ## Contents
 
-Chapters 1 to 6 are ready to read. The rest is being translated from the [Korean edition](https://wikidocs.net/book/22273), which already runs through Chapter 8.
+All eight chapters are here. There's also a [Korean edition](https://wikidocs.net/book/22273).
 
 | Chapter | What's inside |
 | --- | --- |
@@ -20,8 +20,8 @@ Chapters 1 to 6 are ready to read. The rest is being translated from the [Korean
 | [4. Gaussian Processes](ch4/index.md) | [What a GP is](ch4/what-is-a-gp.md), [kernels](ch4/kernels.md), [GP regression](ch4/gp-regression.md), [learning the kernel](ch4/learning-the-kernel.md), [the link to neural networks](ch4/gps-and-neural-networks.md) |
 | [5. Variational Inference](ch5/index.md) | [The ELBO](ch5/what-is-vi.md), [mean-field methods](ch5/variational-family.md), [the reparameterization trick](ch5/reparameterization.md), [minibatches and amortization](ch5/stochastic-and-amortized-vi.md), [the Laplace approximation](ch5/laplace-approximation.md) |
 | [6. Bayesian Optimization](ch6/index.md) | [Surrogate models](ch6/surrogate-models.md), [acquisition functions](ch6/acquisition-functions.md), [comparing them](ch6/comparing-acquisition-functions.md), [hyperparameter tuning](ch6/hyperparameter-tuning.md) |
-| 7. Bayesian Neural Networks | Weight priors, Bayes by Backprop, MC dropout, deep ensembles, HMC and SGLD, calibration |
-| 8. State-Space Models and the Kalman Filter | Filtering and smoothing, the Kalman filter, EKF and UKF, orbit determination |
+| [7. Bayesian Neural Networks](ch7/index.md) | [Weight priors](ch7/weight-priors.md), [the Laplace approximation](ch7/laplace.md), [Bayes by Backprop](ch7/bayes-by-backprop.md), [MC dropout](ch7/mc-dropout.md), [deep ensembles](ch7/deep-ensembles.md), [HMC and SGLD](ch7/hmc-and-sgld.md), [calibration](ch7/evaluating-uncertainty.md) |
+| [8. State-Space Models and the Kalman Filter](ch8/index.md) | [Filtering and smoothing](ch8/filtering-and-smoothing.md), [the Kalman filter](ch8/kalman-filter.md), [EKF](ch8/extended-kalman-filter.md) and [UKF](ch8/unscented-kalman-filter.md), [orbit determination](ch8/orbit-determination.md) |
 
 ## Where to start
 
@@ -31,10 +31,12 @@ You don't have to read every page in order.
 - **Here for Markov chains?** Start at [2.1](ch2/markov-property.md) and go straight through to [2.4](ch2/stationary-distribution.md).
 - **Want to run MCMC?** Read [3.2](ch3/mcmc.md) and [3.2.1](ch3/metropolis-hastings.md), then [3.2.4](ch3/convergence.md) to check your results.
 - **Interested in Gaussian processes?** Chapter 4 stands mostly on its own. Start at [4.1](ch4/what-is-a-gp.md).
+- **Here for Bayesian neural networks?** Start at [7.1](ch7/what-is-a-bnn.md), and use [7.3](ch7/approximating-the-posterior.md) to compare the methods.
+- **Tracking something that moves?** Read [8.1](ch8/state-space-models.md) to [8.3](ch8/kalman-filter.md), then see it at work in [8.6](ch8/orbit-determination.md).
 
 ## Setup
 
-The code in Chapters 1 to 6 needs Python with NumPy, SciPy, and Matplotlib.
+The code needs Python with NumPy, SciPy, and Matplotlib. Chapter 7 also needs [PyTorch](https://pytorch.org/get-started/locally/).
 
 ```bash
 pip install numpy scipy matplotlib
@@ -54,3 +56,4 @@ The explanations, code, and figures were made for this book. The main source for
 - Kevin P. Murphy, *Probabilistic Machine Learning: Advanced Topics*, MIT Press, 2023
 - David M. Blei, Alp Kucukelbir, and Jon D. McAuliffe, "Variational Inference: A Review for Statisticians," *Journal of the American Statistical Association*, 2017
 - Roman Garnett, *Bayesian Optimization*, Cambridge University Press, 2023
+- Simo Särkkä and Lennart Svensson, *Bayesian Filtering and Smoothing*, 2nd ed., Cambridge University Press, 2023

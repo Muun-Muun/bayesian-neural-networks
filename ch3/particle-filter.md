@@ -16,7 +16,7 @@ A **particle filter** represents the posterior of a state-space model, $p(\mathb
 Back to the GPS example from [Section 3.3](sequential-monte-carlo.md). A particle is one guess: "I'm here right now." A particle filter keeps hundreds of guesses going at once. The ones that agree with the readings survive, and the ones that don't are dropped.
 
 :::{note}
-State-space models and filtering get a chapter of their own, Chapter 8. If the model is linear and Gaussian, you don't need particles at all, because the Kalman filter gives you the exact answer.
+State-space models and filtering get a chapter of their own, [Chapter 8](../ch8/index.md). If the model is linear and Gaussian, you don't need particles at all, because the Kalman filter gives you the exact answer.
 :::
 
 ## Starting from importance sampling

@@ -145,7 +145,7 @@ There are three things to set.
 **The No-U-Turn Sampler (NUTS) sets the number of steps for you, by stopping when the path starts to turn back toward where it began.** It's the default sampler in probabilistic programming tools such as Stan, PyMC, and NumPyro. And if you match $\boldsymbol{\Sigma}$ to the covariance of the posterior, it has the effect of making a long, narrow distribution round, so the sampler moves equally well in every direction.
 
 :::{note}
-HMC with just one leapfrog step is called Langevin Monte Carlo, or MALA. Each move is a step along the gradient plus some Gaussian noise, so it looks a lot like gradient descent with noise added. Swap in minibatch gradients, and you have the starting point for SGLD, which we'll use on neural networks in Chapter 7.
+HMC with just one leapfrog step is called Langevin Monte Carlo, or MALA. Each move is a step along the gradient plus some Gaussian noise, so it looks a lot like gradient descent with noise added. Swap in minibatch gradients, and you have the starting point for SGLD, which we'll use on neural networks in [Chapter 7](../ch7/hmc-and-sgld.md).
 :::
 
 :::{note}
