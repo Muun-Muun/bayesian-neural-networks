@@ -1,0 +1,709 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="light">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>6.5 Hyperparameter Tuning &#8212; The Basic: Bayesian Neural Networks</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "light";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=3261a3f2" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'ch6/hyperparameter-tuning';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/mathjax/tex-mml-chtml.js?v=cadf963e"></script>
+    <script src="../_static/mathjax/input/tex/extensions/colortbl.js?v=ba050ea3"></script>
+    <script src="../_static/mathjax/input/tex/extensions/noundefined.js?v=65a8a885"></script>
+    <script src="../_static/mathjax/input/tex/extensions/mathtools.js?v=bddee611"></script>
+    <script src="../_static/mathjax/input/tex/extensions/textcomp.js?v=348920d7"></script>
+    <script src="../_static/mathjax/input/tex/extensions/noerrors.js?v=b1a2bfd9"></script>
+    <script src="../_static/mathjax/input/tex/extensions/textmacros.js?v=3b41de77"></script>
+    <script src="../_static/mathjax/input/tex/extensions/upgreek.js?v=dff73ccc"></script>
+    <script src="../_static/mathjax/input/tex/extensions/newcommand.js?v=5bfe4435"></script>
+    <script src="../_static/mathjax/input/tex/extensions/extpfeil.js?v=fa6ebf59"></script>
+    <script src="../_static/mathjax/input/tex/extensions/configmacros.js?v=4d4ebb2a"></script>
+    <script src="../_static/mathjax/input/tex/extensions/tagformat.js?v=86c0eae3"></script>
+    <script src="../_static/mathjax/input/tex/extensions/colorv2.js?v=2f91c6d6"></script>
+    <script src="../_static/mathjax/input/tex/extensions/autoload.js?v=85545ff9"></script>
+    <script src="../_static/mathjax/input/tex/extensions/braket.js?v=e223ba36"></script>
+    <script src="../_static/mathjax/input/tex/extensions/centernot.js?v=8b397357"></script>
+    <script src="../_static/mathjax/input/tex/extensions/bbox.js?v=e139fad4"></script>
+    <script src="../_static/mathjax/input/tex/extensions/ams.js?v=e072772d"></script>
+    <script src="../_static/mathjax/input/tex/extensions/enclose.js?v=174a690e"></script>
+    <script src="../_static/mathjax/input/tex/extensions/action.js?v=696f1726"></script>
+    <script src="../_static/mathjax/input/tex/extensions/empheq.js?v=a3057101"></script>
+    <script src="../_static/mathjax/input/tex/extensions/gensymb.js?v=dbc924b9"></script>
+    <script src="../_static/mathjax/input/tex/extensions/cases.js?v=7994adbb"></script>
+    <script src="../_static/mathjax/input/tex/extensions/verb.js?v=7b03c849"></script>
+    <script src="../_static/mathjax/input/tex/extensions/color.js?v=e9a3d36a"></script>
+    <script src="../_static/mathjax/input/tex/extensions/physics.js?v=ba06b423"></script>
+    <script src="../_static/mathjax/input/tex/extensions/boldsymbol.js?v=0b4e2edd"></script>
+    <script src="../_static/mathjax/input/tex/extensions/all-packages.js?v=c9f6a57a"></script>
+    <script src="../_static/mathjax/input/tex/extensions/unicode.js?v=e32cd835"></script>
+    <script src="../_static/mathjax/input/tex/extensions/amscd.js?v=dba1eb34"></script>
+    <script src="../_static/mathjax/input/tex/extensions/bussproofs.js?v=d566b2bd"></script>
+    <script src="../_static/mathjax/input/tex/extensions/setoptions.js?v=ec447207"></script>
+    <script src="../_static/mathjax/input/tex/extensions/mhchem.js?v=41650ffb"></script>
+    <script src="../_static/mathjax/input/tex/extensions/require.js?v=9fb67e91"></script>
+    <script src="../_static/mathjax/input/tex/extensions/html.js?v=64a89671"></script>
+    <script src="../_static/mathjax/input/tex/extensions/cancel.js?v=b37feaa7"></script>
+    <link rel="canonical" href="https://muun-muun.github.io/bayesian-neural-networks/ch6/hyperparameter-tuning.html" />
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="6.4 Comparing Acquisition Functions" href="comparing-acquisition-functions.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="light">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">The Basic: Bayesian Neural Networks</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    The Basic: Bayesian Neural Networks
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch1/index.html">1. Bayesian Statistics</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/bayes-rule.html">1.1 Bayes’ Rule</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/bayesian-inference.html">1.2 Bayesian Inference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/conjugate-priors.html">1.3 Conjugate Priors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/choosing-a-prior.html">1.4 Choosing a Prior</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/model-selection.html">1.5 Bayesian Model Selection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch1/why-approximate.html">1.6 Why We Need Approximations</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch2/index.html">2. Markov Chains</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/markov-property.html">2.1 The Markov Property</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/markov-chain.html">2.2 Markov Chains</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/transition-matrix.html">2.3 The Transition Kernel and Transition Matrix</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch2/stationary-distribution.html">2.4 The Stationary Distribution</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch3/index.html">3. Sampling-Based Inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch3/monte-carlo.html">3.1 Monte Carlo</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/simple-distributions.html">3.1.1 Sampling from Simple Distributions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/rejection-sampling.html">3.1.2 Rejection Sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/importance-sampling.html">3.1.3 Importance Sampling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch3/mcmc.html">3.2 Markov Chain Monte Carlo</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/metropolis-hastings.html">3.2.1 Metropolis-Hastings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/gibbs-sampling.html">3.2.2 Gibbs Sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/hamiltonian-monte-carlo.html">3.2.3 Hamiltonian Monte Carlo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/convergence.html">3.2.4 MCMC Convergence</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch3/sequential-monte-carlo.html">3.3 Sequential Monte Carlo</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/particle-filter.html">3.3.1 The Particle Filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch3/resampling.html">3.3.2 Resampling Methods</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch4/index.html">4. Gaussian Processes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/what-is-a-gp.html">4.1 What Is a Gaussian Process?</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch4/kernels.html">4.2 Kernels</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch4/stationary-kernels.html">4.2.1 Stationary Kernels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch4/combining-kernels.html">4.2.2 Combining Kernels</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch4/gp-regression.html">4.3 GP Regression</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch4/predictions.html">4.3.1 Making Predictions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch4/weight-space.html">4.3.2 Weight Space and Function Space</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch4/marginal-likelihood.html">4.3.3 The Marginal Likelihood</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch4/learning-the-kernel.html">4.4 Learning the Kernel</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch4/hyperparameters.html">4.4.1 Estimating Hyperparameters</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch4/gps-and-neural-networks.html">4.5 Gaussian Processes and Neural Networks</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch5/index.html">5. Variational Inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/what-is-vi.html">5.1 What Is Variational Inference?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/variational-family.html">5.2 Choosing a Variational Family</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch5/cavi.html">5.3 Coordinate Ascent Variational Inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch5/cavi-gaussian.html">5.3.1 Example: The Mean and Precision of a Gaussian</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch5/gradient-based-vi.html">5.4 Gradient-Based Variational Inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch5/reparameterization.html">5.4.1 The Reparameterization Trick</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch5/black-box-vi.html">5.4.2 Black-Box Variational Inference</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/stochastic-and-amortized-vi.html">5.5 Large Datasets and Large Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/laplace-approximation.html">5.6 The Laplace Approximation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">6. Bayesian Optimization</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="what-is-bo.html">6.1 What Is Bayesian Optimization?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="surrogate-models.html">6.2 Surrogate Models</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="acquisition-functions.html">6.3 Acquisition Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="expected-improvement.html">6.3.1 Expected Improvement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="upper-confidence-bound.html">6.3.2 Upper Confidence Bound</a></li>
+<li class="toctree-l3"><a class="reference internal" href="thompson-sampling.html">6.3.3 Thompson Sampling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="comparing-acquisition-functions.html">6.4 Comparing Acquisition Functions</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">6.5 Hyperparameter Tuning</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>6.5 Hyperparameter Tuning</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-exactly-are-we-optimizing">What exactly are we optimizing?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#grid-search">Grid search</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#can-we-do-better-with-the-same-25-runs">Can we do better with the same 25 runs?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#is-the-gain-always-this-big">Is the gain always this big?</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="hyperparameter-tuning">
+<h1>6.5 Hyperparameter Tuning<a class="headerlink" href="#hyperparameter-tuning" title="Link to this heading">#</a></h1>
+<p><strong>Hyperparameter tuning</strong> means choosing the values you have to set before training a model, so that it does as well as possible on validation data. It’s where Bayesian optimization is used the most.</p>
+<p>It’s like working out the oven temperature and the baking time for a new bread recipe. With the very same dough, these two numbers can give you a burnt loaf or a raw one. The only way to find out is to bake one, and every loaf costs you ingredients and time. And you can’t set them one at a time, because they affect each other.</p>
+<section id="what-exactly-are-we-optimizing">
+<h2>What exactly are we optimizing?<a class="headerlink" href="#what-exactly-are-we-optimizing" title="Link to this heading">#</a></h2>
+<p><strong>The objective is the validation error of a model trained with the hyperparameters <span class="math notranslate nohighlight">\(\boldsymbol{\lambda}\)</span>. One evaluation means training the model once.</strong></p>
+<div class="math notranslate nohighlight">
+\[
+\boldsymbol{\lambda}^\ast = \arg\min_{\boldsymbol{\lambda}} \mathcal{L}_{\mathrm{val}}\big(\hat{\mathbf{w}}(\boldsymbol{\lambda})\big), \qquad \hat{\mathbf{w}}(\boldsymbol{\lambda}) = \arg\min_{\mathbf{w}} \mathcal{L}_{\mathrm{train}}(\mathbf{w}; \boldsymbol{\lambda})
+\]</div>
+<p>As our example, we’ll tune kernel ridge regression. Its prediction has the same form as the mean of <a class="reference internal" href="../ch4/predictions.html"><span class="std std-doc">GP regression</span></a>, and it trains so fast that we can repeat the comparison hundreds of times. It has two hyperparameters: <span class="math notranslate nohighlight">\(\gamma\)</span>, which sets the width of the RBF kernel <span class="math notranslate nohighlight">\(K(\mathbf{x}, \mathbf{x}') = \exp(-\gamma\Vert\mathbf{x} - \mathbf{x}'\Vert^2)\)</span>, and <span class="math notranslate nohighlight">\(\lambda\)</span>, the strength of the ridge penalty. With a large <span class="math notranslate nohighlight">\(\gamma\)</span>, the function gets wiggly and overfits. With a large <span class="math notranslate nohighlight">\(\lambda\)</span>, it gets flat and underfits. Good values could be anywhere across several orders of magnitude, so we search on a log scale.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">norm</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">bo_common</span><span class="w"> </span><span class="kn">import</span> <span class="n">bayes_opt</span><span class="p">,</span> <span class="n">acq_rule</span><span class="p">,</span> <span class="n">random_rule</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">make_data</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">60</span><span class="p">):</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">X</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">X</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">])</span> <span class="o">+</span> <span class="mf">0.1</span> <span class="o">*</span> <span class="n">X</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">X</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.3</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">300</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">X</span><span class="p">[:</span><span class="n">n</span><span class="p">],</span> <span class="n">y</span><span class="p">[:</span><span class="n">n</span><span class="p">],</span> <span class="n">X</span><span class="p">[</span><span class="n">n</span><span class="p">:],</span> <span class="n">y</span><span class="p">[</span><span class="n">n</span><span class="p">:]</span>                      <span class="c1"># 60 for training, 300 for validation</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">val_mse</span><span class="p">(</span><span class="n">log_gamma</span><span class="p">,</span> <span class="n">log_lam</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Train kernel ridge regression with an RBF kernel and return the validation MSE."""</span>
+    <span class="n">Xtr</span><span class="p">,</span> <span class="n">ytr</span><span class="p">,</span> <span class="n">Xva</span><span class="p">,</span> <span class="n">yva</span> <span class="o">=</span> <span class="n">data</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">10.0</span><span class="o">**</span><span class="n">log_gamma</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">((</span><span class="n">A</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">-</span> <span class="n">B</span><span class="p">[</span><span class="kc">None</span><span class="p">])</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">))</span>
+    <span class="n">alpha</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">k</span><span class="p">(</span><span class="n">Xtr</span><span class="p">,</span> <span class="n">Xtr</span><span class="p">)</span> <span class="o">+</span> <span class="mf">10.0</span><span class="o">**</span><span class="n">log_lam</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">Xtr</span><span class="p">)),</span> <span class="n">ytr</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">((</span><span class="n">k</span><span class="p">(</span><span class="n">Xva</span><span class="p">,</span> <span class="n">Xtr</span><span class="p">)</span> <span class="o">@</span> <span class="n">alpha</span> <span class="o">-</span> <span class="n">yva</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">ei</span><span class="p">(</span><span class="n">mean</span><span class="p">,</span> <span class="n">std</span><span class="p">,</span> <span class="n">best</span><span class="p">):</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="p">(</span><span class="n">mean</span> <span class="o">-</span> <span class="n">best</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">std</span><span class="p">,</span> <span class="mf">1e-12</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">mean</span> <span class="o">-</span> <span class="n">best</span><span class="p">)</span> <span class="o">*</span> <span class="n">norm</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">z</span><span class="p">)</span> <span class="o">+</span> <span class="n">std</span> <span class="o">*</span> <span class="n">norm</span><span class="o">.</span><span class="n">pdf</span><span class="p">(</span><span class="n">z</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="grid-search">
+<h3>Grid search<a class="headerlink" href="#grid-search" title="Link to this heading">#</a></h3>
+<p>First, the most common approach: a grid. We’ll take five values along each axis, which means training 25 times.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="n">make_data</span><span class="p">()</span>
+<span class="n">to_hp</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">:</span> <span class="p">(</span><span class="o">-</span><span class="mi">3</span> <span class="o">+</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">u</span><span class="p">,</span> <span class="o">-</span><span class="mi">6</span> <span class="o">+</span> <span class="mi">7</span> <span class="o">*</span> <span class="n">v</span><span class="p">)</span>                    <span class="c1"># [0, 1]^2 -&gt; (log10 gamma, log10 lambda)</span>
+<span class="n">score</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">:</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">val_mse</span><span class="p">(</span><span class="o">*</span><span class="n">to_hp</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">),</span> <span class="n">data</span><span class="p">))</span>      <span class="c1"># value to maximize: -log10(validation MSE)</span>
+
+<span class="n">g5</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">/</span> <span class="mi">5</span>
+<span class="n">cells</span> <span class="o">=</span> <span class="p">[(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">g5</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">g5</span><span class="p">]</span>                         <span class="c1"># 5 x 5 grid search</span>
+<span class="n">s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">score</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">cells</span><span class="p">])</span>
+<span class="n">hp</span> <span class="o">=</span> <span class="n">to_hp</span><span class="p">(</span><span class="o">*</span><span class="n">cells</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">s</span><span class="p">))])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"grid search (25 runs): best validation MSE = </span><span class="si">{</span><span class="mi">10</span><span class="o">**-</span><span class="n">s</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> at log10 gamma = </span><span class="si">{</span><span class="n">hp</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, log10 lambda = </span><span class="si">{</span><span class="n">hp</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>grid search (25 runs): best validation MSE = 0.1698 at log10 gamma = -0.50, log10 lambda = -1.10
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="can-we-do-better-with-the-same-25-runs">
+<h2>Can we do better with the same 25 runs?<a class="headerlink" href="#can-we-do-better-with-the-same-25-runs" title="Link to this heading">#</a></h2>
+<p><strong>We repeated random search and Bayesian optimization 50 times each. After 25 training runs, the mean validation MSE was 0.1886 for random search and 0.1704 for Bayesian optimization.</strong> There are <span class="math notranslate nohighlight">\(25 \times 25 = 625\)</span> candidate combinations. Bayesian optimization starts with five random points and picks 20 more with expected improvement. We use <span class="math notranslate nohighlight">\(-\log_{10}(\text{validation MSE})\)</span> as the objective, which turns it into a maximization problem.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">25</span><span class="p">)</span>
+<span class="n">cands</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">]</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">g</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">g</span><span class="p">])</span>                 <span class="c1"># 625 candidates</span>
+<span class="n">mse_all</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">val_mse</span><span class="p">(</span><span class="o">*</span><span class="n">to_hp</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">),</span> <span class="n">data</span><span class="p">)</span> <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">cands</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"best of all 625 candidates: validation MSE = </span><span class="si">{</span><span class="n">mse_all</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">; median candidate = </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">mse_all</span><span class="p">)</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">rule</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"random search"</span><span class="p">:</span> <span class="n">random_rule</span><span class="p">,</span> <span class="s2">"Bayesian optimization"</span><span class="p">:</span> <span class="n">acq_rule</span><span class="p">(</span><span class="n">ei</span><span class="p">,</span> <span class="n">ell</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)}</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">runs</span> <span class="o">=</span> <span class="p">[</span><span class="n">bayes_opt</span><span class="p">(</span><span class="n">score</span><span class="p">,</span> <span class="n">cands</span><span class="p">,</span> <span class="n">rule</span><span class="p">,</span> <span class="n">n_init</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">n_iter</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">50</span><span class="p">)]</span>
+    <span class="n">best</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">10</span> <span class="o">**</span> <span class="o">-</span><span class="n">y</span><span class="p">[:</span><span class="n">n</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">25</span><span class="p">)]</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">runs</span><span class="p">])</span>
+    <span class="n">results</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">runs</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">21s</span><span class="si">}</span><span class="s2">: mean best validation MSE after 10 / 15 / 25 runs = </span><span class="si">{</span><span class="n">best</span><span class="p">[:,</span><span class="w"> </span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="n">best</span><span class="p">[:,</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> / </span><span class="si">{</span><span class="n">best</span><span class="p">[:,</span><span class="w"> </span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span>
+          <span class="sa">f</span><span class="s2">", within 5% of the best in </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">best</span><span class="p">[:,</span><span class="w"> </span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1.05</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">mse_all</span><span class="o">.</span><span class="n">min</span><span class="p">())</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2"> of repeats"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>best of all 625 candidates: validation MSE = 0.1634; median candidate = 0.3170
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>random search        : mean best validation MSE after 10 / 15 / 25 runs = 0.2063 / 0.1988 / 0.1886, within 5% of the best in 22% of repeats
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Bayesian optimization: mean best validation MSE after 10 / 15 / 25 runs = 0.1932 / 0.1823 / 0.1704, within 5% of the best in 76% of repeats
+</pre></div>
+</div>
+</div>
+</div>
+<p>The best of all 625 candidates is 0.1634, and half of them are worse than 0.3170. Random search got within 5% of the best in 22% of the repeats, and Bayesian optimization in 76%. After just 10 runs, Bayesian optimization (0.1932) is already ahead of where random search is after 15 (0.1988).</p>
+<figure class="align-default">
+<a class="reference internal image-reference" href="../_images/fig6_5a_tuning.png"><img alt="Validation error over log gamma and log lambda, with the 25 runs of each method. Darker is better. Grid and random search mostly miss the narrow dark region, and Bayesian optimization gathers its runs there" src="../_images/fig6_5a_tuning.png" style="width: 100%;" />
+</a>
+</figure>
+<p>Darker areas have a lower validation error, and the dots show where each method trained a model. The good region is a narrow strip that runs diagonally, so if you raise <span class="math notranslate nohighlight">\(\gamma\)</span>, you have to raise <span class="math notranslate nohighlight">\(\lambda\)</span> with it. Only one or two of the 25 grid points fall in the strip, and random search isn’t much luckier. Bayesian optimization checks the edges and corners at first, then gathers its runs inside the strip.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The grid’s 0.1698 is better than the average of random search, and about the same as the 0.1704 of Bayesian optimization. That’s because one of the grid lines happened to cross the good strip. Move the grid a little, and you’d get a different result. And every extra hyperparameter multiplies the number of runs by five. Grid search depends on luck, and it doesn’t scale to many dimensions.</p>
+</div>
+</section>
+<section id="is-the-gain-always-this-big">
+<h2>Is the gain always this big?<a class="headerlink" href="#is-the-gain-always-this-big" title="Link to this heading">#</a></h2>
+<p><strong>No. If the good region is wide, random search is enough. The narrower the good region and the more expensive each run, the more you gain from Bayesian optimization.</strong></p>
+<p>We made the same comparison for the learning rate and weight decay of a small neural network with one hidden layer, repeated 20 times. As long as the weight decay was reasonable, the validation error was nearly the same even when the learning rate changed by a factor of 100. After 25 runs, the mean validation MSE was 0.3567 for random search and 0.3561 for Bayesian optimization, so there was practically no difference. When a good share of the candidates are already good, you’ll hit one wherever you aim.</p>
+<p>Here’s a rough guide to when it’s worth it.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Situation</p></th>
+<th class="head"><p>What to use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Runs are cheap, and you can do thousands</p></td>
+<td><p>Random search</p></td>
+</tr>
+<tr class="row-odd"><td><p>One or two hyperparameters, and you roughly know the good range</p></td>
+<td><p>Grid search or random search</p></td>
+</tr>
+<tr class="row-even"><td><p>Each run takes tens of minutes or more, and you can only do dozens</p></td>
+<td><p>Bayesian optimization</p></td>
+</tr>
+<tr class="row-odd"><td><p>The hyperparameters are strongly linked</p></td>
+<td><p>Bayesian optimization</p></td>
+</tr>
+<tr class="row-even"><td><p>Dozens of variables or more</p></td>
+<td><p>Random search, or a version of BO made for high dimensions</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Bergstra and Bengio (2012) explain why random search beats grid search, and Snoek, Larochelle, and Adams (2012) show how to use Bayesian optimization to tune machine learning models. This chapter is based on Section 6.6 of Murphy (2023). To go deeper, try <em>Bayesian Optimization</em> by Garnett (2023).</p>
+</div>
+<p>That’s the end of Bayesian optimization. In Chapter 7, we’ll take everything we’ve learned so far and apply it to the weights of a neural network.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./ch6"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="comparing-acquisition-functions.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">6.4 Comparing Acquisition Functions</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-exactly-are-we-optimizing">What exactly are we optimizing?</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#grid-search">Grid search</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#can-we-do-better-with-the-same-25-runs">Can we do better with the same 25 runs?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#is-the-gain-always-this-big">Is the gain always this big?</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Yunjung Kim
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

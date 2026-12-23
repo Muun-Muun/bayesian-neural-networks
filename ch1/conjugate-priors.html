@@ -310,6 +310,35 @@
 <li class="toctree-l2"><a class="reference internal" href="../ch4/gps-and-neural-networks.html">4.5 Gaussian Processes and Neural Networks</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch5/index.html">5. Variational Inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/what-is-vi.html">5.1 What Is Variational Inference?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/variational-family.html">5.2 Choosing a Variational Family</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch5/cavi.html">5.3 Coordinate Ascent Variational Inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch5/cavi-gaussian.html">5.3.1 Example: The Mean and Precision of a Gaussian</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch5/gradient-based-vi.html">5.4 Gradient-Based Variational Inference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch5/reparameterization.html">5.4.1 The Reparameterization Trick</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch5/black-box-vi.html">5.4.2 Black-Box Variational Inference</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/stochastic-and-amortized-vi.html">5.5 Large Datasets and Large Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch5/laplace-approximation.html">5.6 The Laplace Approximation</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch6/index.html">6. Bayesian Optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/what-is-bo.html">6.1 What Is Bayesian Optimization?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/surrogate-models.html">6.2 Surrogate Models</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch6/acquisition-functions.html">6.3 Acquisition Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch6/expected-improvement.html">6.3.1 Expected Improvement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch6/upper-confidence-bound.html">6.3.2 Upper Confidence Bound</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch6/thompson-sampling.html">6.3.3 Thompson Sampling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/comparing-acquisition-functions.html">6.4 Comparing Acquisition Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/hyperparameter-tuning.html">6.5 Hyperparameter Tuning</a></li>
+</ul>
+</details></li>
 </ul>
 
     </div>
@@ -569,7 +598,7 @@ posterior mean: [0.25  0.125 0.062 0.188 0.125 0.25 ]
 <section id="what-if-there-s-no-conjugate-prior">
 <h2>What if there’s no conjugate prior?<a class="headerlink" href="#what-if-there-s-no-conjugate-prior" title="Link to this heading">#</a></h2>
 <p><strong>Most models don’t have a conjugate prior, and then the posterior has no closed form.</strong> Logistic regression is already one of them. Its likelihood is a product of sigmoid functions, and multiplying that by a Gaussian prior doesn’t give any distribution with a name. Neural networks are far beyond that.</p>
-<p>There’s also a risk in choosing a conjugate prior only because the math is easy: it may not say what you actually believe. Mixing several conjugate priors gives you a bit more flexibility. For most models, though, we end up needing approximations such as sampling (<a class="reference internal" href="../ch3/index.html"><span class="std std-doc">Chapter 3</span></a>) or variational inference (<a class="reference internal" href="#../ch5/index.md"><span class="xref myst">Chapter 5</span></a>).</p>
+<p>There’s also a risk in choosing a conjugate prior only because the math is easy: it may not say what you actually believe. Mixing several conjugate priors gives you a bit more flexibility. For most models, though, we end up needing approximations such as sampling (<a class="reference internal" href="../ch3/index.html"><span class="std std-doc">Chapter 3</span></a>) or variational inference (<a class="reference internal" href="../ch5/index.html"><span class="std std-doc">Chapter 5</span></a>).</p>
 <p>So how much does the choice of prior matter, and how should you make it? That’s the next section.</p>
 </section>
 </section>

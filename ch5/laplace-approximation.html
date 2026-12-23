@@ -103,6 +103,7 @@
     <link rel="canonical" href="https://muun-muun.github.io/bayesian-neural-networks/ch5/laplace-approximation.html" />
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="6. Bayesian Optimization" href="../ch6/index.html" />
     <link rel="prev" title="5.5 Large Datasets and Large Models" href="stochastic-and-amortized-vi.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -325,6 +326,19 @@
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">5.6 The Laplace Approximation</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../ch6/index.html">6. Bayesian Optimization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/what-is-bo.html">6.1 What Is Bayesian Optimization?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/surrogate-models.html">6.2 Surrogate Models</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../ch6/acquisition-functions.html">6.3 Acquisition Functions</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../ch6/expected-improvement.html">6.3.1 Expected Improvement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch6/upper-confidence-bound.html">6.3.2 Upper Confidence Bound</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ch6/thompson-sampling.html">6.3.3 Thompson Sampling</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/comparing-acquisition-functions.html">6.4 Comparing Acquisition Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ch6/hyperparameter-tuning.html">6.5 Hyperparameter Tuning</a></li>
+</ul>
+</details></li>
 </ul>
 
     </div>
@@ -517,9 +531,9 @@ q(\boldsymbol{\theta}) = \mathcal{N}\big(\boldsymbol{\theta} \mid \hat{\boldsymb
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>MCMC    : mean = (3.23, -0.25), std = (1.20, 0.68), corr = -0.16, time = 3.31 s
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>MCMC    : mean = (3.23, -0.25), std = (1.20, 0.68), corr = -0.16, time = 3.41 s
 Laplace : mean = (2.84, -0.22), std = (1.15, 0.64), corr = -0.17, time = 0.00 s
-VI      : mean = (3.25, -0.26), std = (1.19, 0.68), corr = -0.12, time = 0.16 s
+VI      : mean = (3.25, -0.26), std = (1.19, 0.68), corr = -0.12, time = 0.15 s
 skewness of w_1 in MCMC samples = 0.38 (a Gaussian has 0)
 </pre></div>
 </div>
@@ -570,7 +584,7 @@ skewness of w_1 in MCMC samples = 0.38 (a Gaussian has 0)
 </table>
 </div>
 <p>They can also work together. You might start MCMC from a variational solution, or use MCMC to check how far off a variational approximation is. All three come back in Chapter 7 for Bayesian neural networks, along with ways to make them work on millions of weights.</p>
-<p>Before that, we’ll take the Gaussian processes from Chapter 4 and put them to work on a practical problem: deciding which experiment to run next. That’s Bayesian optimization, in Chapter 6.</p>
+<p>Before that, we’ll take the Gaussian processes from Chapter 4 and put them to work on a practical problem: deciding which experiment to run next. That’s <a class="reference internal" href="../ch6/index.html"><span class="std std-doc">Bayesian optimization</span></a>, in Chapter 6.</p>
 </section>
 </section>
 
@@ -612,6 +626,15 @@ skewness of w_1 in MCMC samples = 0.38 (a Gaussian has 0)
         <p class="prev-next-subtitle">previous</p>
         <p class="prev-next-title">5.5 Large Datasets and Large Models</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="../ch6/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">6. Bayesian Optimization</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>

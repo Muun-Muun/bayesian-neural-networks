@@ -10,7 +10,7 @@ You'll need some basic probability, a little linear algebra, and enough Python t
 
 ## Contents
 
-Chapters 1 to 5 are ready to read. The rest is being translated from the [Korean edition](https://wikidocs.net/book/22273), which already runs through Chapter 8.
+Chapters 1 to 6 are ready to read. The rest is being translated from the [Korean edition](https://wikidocs.net/book/22273), which already runs through Chapter 8.
 
 | Chapter | What's inside |
 | --- | --- |
@@ -19,7 +19,7 @@ Chapters 1 to 5 are ready to read. The rest is being translated from the [Korean
 | [3. Sampling-Based Inference](ch3/index.md) | [Monte Carlo](ch3/monte-carlo.md), [importance sampling](ch3/importance-sampling.md), [MCMC](ch3/mcmc.md), [Hamiltonian Monte Carlo](ch3/hamiltonian-monte-carlo.md), [checking convergence](ch3/convergence.md), [particle filters](ch3/particle-filter.md) |
 | [4. Gaussian Processes](ch4/index.md) | [What a GP is](ch4/what-is-a-gp.md), [kernels](ch4/kernels.md), [GP regression](ch4/gp-regression.md), [learning the kernel](ch4/learning-the-kernel.md), [the link to neural networks](ch4/gps-and-neural-networks.md) |
 | [5. Variational Inference](ch5/index.md) | [The ELBO](ch5/what-is-vi.md), [mean-field methods](ch5/variational-family.md), [the reparameterization trick](ch5/reparameterization.md), [minibatches and amortization](ch5/stochastic-and-amortized-vi.md), [the Laplace approximation](ch5/laplace-approximation.md) |
-| 6. Bayesian Optimization | Surrogate models, acquisition functions, hyperparameter tuning |
+| [6. Bayesian Optimization](ch6/index.md) | [Surrogate models](ch6/surrogate-models.md), [acquisition functions](ch6/acquisition-functions.md), [comparing them](ch6/comparing-acquisition-functions.md), [hyperparameter tuning](ch6/hyperparameter-tuning.md) |
 | 7. Bayesian Neural Networks | Weight priors, Bayes by Backprop, MC dropout, deep ensembles, HMC and SGLD, calibration |
 | 8. State-Space Models and the Kalman Filter | Filtering and smoothing, the Kalman filter, EKF and UKF, orbit determination |
 
@@ -34,7 +34,7 @@ You don't have to read every page in order.
 
 ## Setup
 
-The code in Chapters 1 to 5 needs Python with NumPy, SciPy, and Matplotlib.
+The code in Chapters 1 to 6 needs Python with NumPy, SciPy, and Matplotlib.
 
 ```bash
 pip install numpy scipy matplotlib
@@ -53,3 +53,4 @@ The explanations, code, and figures were made for this book. The main source for
 
 - Kevin P. Murphy, *Probabilistic Machine Learning: Advanced Topics*, MIT Press, 2023
 - David M. Blei, Alp Kucukelbir, and Jon D. McAuliffe, "Variational Inference: A Review for Statisticians," *Journal of the American Statistical Association*, 2017
+- Roman Garnett, *Bayesian Optimization*, Cambridge University Press, 2023
